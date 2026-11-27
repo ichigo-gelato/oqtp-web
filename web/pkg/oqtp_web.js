@@ -99,6 +99,18 @@ export class Engine {
         wasm.engine_reject(this.__wbg_ptr);
     }
     /**
+     * @param {number} width
+     * @param {number} height
+     * @returns {number}
+     */
+    reserve_camera_buffer(width, height) {
+        const ret = wasm.engine_reserve_camera_buffer(this.__wbg_ptr, width, height);
+        if (ret[2]) {
+            throw takeFromExternrefTable0(ret[1]);
+        }
+        return ret[0] >>> 0;
+    }
+    /**
      * @returns {Uint8Array}
      */
     result_bytes() {
@@ -122,6 +134,38 @@ export class Engine {
         const ptr0 = passArray8ToWasm0(rgba, wasm.__wbindgen_malloc);
         const len0 = WASM_VECTOR_LEN;
         const ret = wasm.engine_scan(this.__wbg_ptr, ptr0, len0, val2, val3);
+        if (ret[2]) {
+            throw takeFromExternrefTable0(ret[1]);
+        }
+        return takeFromExternrefTable0(ret[0]);
+    }
+    /**
+     * @param {number} width
+     * @param {number} height
+     * @param {number} now
+     * @returns {any}
+     */
+    scan_camera_buffer(width, height, now) {
+        const ret = wasm.engine_scan_camera_buffer(this.__wbg_ptr, width, height, now);
+        if (ret[2]) {
+            throw takeFromExternrefTable0(ret[1]);
+        }
+        return takeFromExternrefTable0(ret[0]);
+    }
+    /**
+     * @param {Uint8Array | number[]} rgba
+     * @param {number} width
+     * @param {number} height
+     * @param {number} now
+     * @returns {any}
+     */
+    scan_frame(rgba, width, height, now) {
+        const val2 = +width;
+        const val3 = +height;
+        const val4 = +now;
+        const ptr0 = passArray8ToWasm0(rgba, wasm.__wbindgen_malloc);
+        const len0 = WASM_VECTOR_LEN;
+        const ret = wasm.engine_scan_frame(this.__wbg_ptr, ptr0, len0, val2, val3, val4);
         if (ret[2]) {
             throw takeFromExternrefTable0(ret[1]);
         }

@@ -18,7 +18,7 @@ async function inspect(bytes) {
   return snapshot;
 }
 async function execute(type, args) {
-  await ready;
+  const wasm = await ready;
   if (type === 'ready') return true;
   if (type === 'key') return Engine.generate_key();
   if (type === 'init') {
@@ -37,7 +37,13 @@ async function execute(type, args) {
   }
   if (type === 'scan') {
     if (storageFailed) throw new Error('STORAGE_FAILED');
-    const payloads = engine.scan(new Uint8Array(args.rgba), args.width, args.height);
+    const pointer = engine.reserve_camera_buffer(args.width, args.height);
+    const rgba = new Uint8Array(args.rgba);
+    if (rgba.length !== args.width * args.height * 4) throw new Error('BAD_FRAME: image dimensions');
+    // Reuse the WASM allocation instead of allocating/freeing an RGBA buffer per frame.
+    new Uint8Array(wasm.memory.buffer, pointer, rgba.length).set(rgba);
+    const scan = engine.scan_camera_buffer(args.width, args.height, performance.now());
+    const payloads = scan.payloads;
     let snapshot = engine.snapshot(); const errors = [];
     for (const p of payloads) {
       try { snapshot = await inspect(p); }
@@ -47,7 +53,7 @@ async function execute(type, args) {
         if (engine.snapshot().phase === 'ERROR') throw e;
       }
     }
-    return { snapshot, decoded: payloads.length, errors };
+    return { snapshot, decoded: scan.detected, errors, metrics: scan.metrics, next_scan_ms: scan.next_scan_ms };
   }
   if (type === 'accept') {
     const sessions = await listSessions();

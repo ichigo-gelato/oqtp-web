@@ -174,3 +174,87 @@ fn gzip_rejects_appended_member_and_bounded_output() {
     m.bytes[56..88].copy_from_slice(&hash(&bytes));
     assert!(object::restore(&m, &bytes, &[0; 16], None).is_err());
 }
+
+#[test]
+fn partial_progress_moves_before_block_recovery() {
+    let input = vec![42; 12_000];
+    let mut tx = Sender::new(&input, "progress.bin", "", 512, None, false).unwrap();
+    let mut rx = Receiver::new();
+    for tick in 0..4 {
+        let bytes = tx.next(tick as f64 * 34.).unwrap();
+        rx.inspect(Frame::decode(&bytes, None).unwrap(), &bytes, None)
+            .unwrap();
+        if tick == 0 {
+            rx.accept().unwrap();
+        }
+    }
+    let s = rx.snapshot(Some(&tx));
+    assert_eq!(s.unique, 1);
+    assert_eq!(s.complete, 0);
+    assert!(s.collection_percent > 0.0 && s.collection_percent < 100.0);
+    assert_eq!(s.collected_symbols, 1);
+    assert_eq!(s.sender_source_shown, 1);
+    assert!(s.sender_source_total > 1);
+}
+
+#[test]
+fn tracked_scanner_preserves_payloads_and_reduces_pixel_work() {
+    let (w, h) = (1280, 720);
+    let mut frames = Vec::new();
+    let mut expected = Vec::new();
+    for n in 0..20 {
+        let mut payload: Vec<u8> = (0..608).map(|v| (v % 256) as u8).collect();
+        payload[5] = 2;
+        payload[6] = n;
+        let m = qr::encode(&payload, 512).unwrap();
+        let mut rgba = vec![255; w * h * 4];
+        for y in 0..m.size {
+            for x in 0..m.size {
+                if m.modules[y * m.size + x] != 0 {
+                    for dy in 0..4 {
+                        for dx in 0..4 {
+                            let p = ((150 + (y + 4) * 4 + dy) * w + 430 + (x + 4) * 4 + dx) * 4;
+                            rgba[p..p + 3].fill(0);
+                        }
+                    }
+                }
+            }
+        }
+        frames.push(rgba);
+        expected.push(payload);
+    }
+    let mut baseline = quircs::Quirc::default();
+    let start = std::time::Instant::now();
+    for (image, payload) in frames.iter().zip(&expected) {
+        assert_eq!(
+            qr::scan(&mut baseline, image, w, h).unwrap(),
+            vec![payload.clone()]
+        );
+    }
+    let baseline_time = start.elapsed();
+    let mut tracked = qr::Scanner::default();
+    let start = std::time::Instant::now();
+    let mut pixels = 0;
+    for (i, (image, payload)) in frames.iter().zip(&expected).enumerate() {
+        let result = tracked.scan(image, w, h, i as f64 * 34.).unwrap();
+        assert_eq!(result.payloads, vec![payload.clone()]);
+        pixels = result.metrics.pixels;
+    }
+    let tracked_time = start.elapsed();
+    assert!(
+        pixels < frames.len() * w * h * 65 / 100,
+        "ROI must reduce the amount of grayscale/identify work"
+    );
+    let repeat = tracked.scan(&frames[19], w, h, 19. * 34. + 10.).unwrap();
+    assert!(repeat.payloads.is_empty());
+    assert!(repeat.metrics.duplicate_decodes_avoided > 0);
+    // Expiring the track and changing dimensions must reacquire rather than trusting an old ROI.
+    assert_eq!(
+        tracked.scan(&frames[0], w, h, 3000.).unwrap().payloads,
+        vec![expected[0].clone()]
+    );
+    eprintln!(
+        "scanner comparison: full={baseline_time:?}, tracked={tracked_time:?}, pixels={pixels}/{}",
+        frames.len() * w * h
+    );
+}

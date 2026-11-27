@@ -23,7 +23,8 @@ pub struct Engine {
     clear: bool,
     sender: Option<Sender>,
     receiver: Receiver,
-    scanner: quircs::Quirc,
+    scanner: qr::Scanner,
+    camera_buffer: Vec<u8>,
 }
 #[wasm_bindgen]
 impl Engine {
@@ -44,7 +45,8 @@ impl Engine {
             clear,
             sender: None,
             receiver: Receiver::new(),
-            scanner: quircs::Quirc::default(),
+            scanner: qr::Scanner::default(),
+            camera_buffer: Vec::new(),
         })
     }
     pub fn generate_key() -> std::result::Result<String, JsValue> {
@@ -117,7 +119,49 @@ impl Engine {
         width: usize,
         height: usize,
     ) -> std::result::Result<JsValue, JsValue> {
-        js(&qr::scan(&mut self.scanner, rgba, width, height).map_err(js_err)?)
+        js(&self
+            .scanner
+            .scan(rgba, width, height, 0.0)
+            .map_err(js_err)?
+            .payloads)
+    }
+    pub fn scan_frame(
+        &mut self,
+        rgba: &[u8],
+        width: usize,
+        height: usize,
+        now: f64,
+    ) -> std::result::Result<JsValue, JsValue> {
+        js(&self
+            .scanner
+            .scan(rgba, width, height, now)
+            .map_err(js_err)?)
+    }
+    pub fn reserve_camera_buffer(
+        &mut self,
+        width: usize,
+        height: usize,
+    ) -> std::result::Result<usize, JsValue> {
+        if width == 0 || height == 0 || width > 3840 || height > 2160 {
+            return Err(js_err("BAD_FRAME: image dimensions".into()));
+        }
+        let length = width
+            .checked_mul(height)
+            .and_then(|n| n.checked_mul(4))
+            .ok_or_else(|| js_err("BAD_FRAME: image dimensions".into()))?;
+        self.camera_buffer.resize(length, 0);
+        Ok(self.camera_buffer.as_mut_ptr() as usize)
+    }
+    pub fn scan_camera_buffer(
+        &mut self,
+        width: usize,
+        height: usize,
+        now: f64,
+    ) -> std::result::Result<JsValue, JsValue> {
+        js(&self
+            .scanner
+            .scan(&self.camera_buffer, width, height, now)
+            .map_err(js_err)?)
     }
     pub fn result_bytes(&self) -> std::result::Result<Vec<u8>, JsValue> {
         self.receiver

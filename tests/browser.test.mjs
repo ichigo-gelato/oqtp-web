@@ -1,7 +1,7 @@
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
-import { chromium } from 'playwright';
+import { chromium, webkit } from 'playwright';
 
 const url = 'http://127.0.0.1:18080';
 let server, browser;
@@ -11,7 +11,7 @@ before(async () => {
     try { if ((await fetch(url)).ok) break; } catch { /* Wait for the local server. */ }
     await new Promise(r => setTimeout(r, 50));
   }
-  browser = await chromium.launch({ channel: 'chrome', headless: true });
+  browser = process.env.BROWSER_ENGINE === 'webkit' ? await webkit.launch({ headless: true }) : await chromium.launch({ channel: 'chrome', headless: true });
 });
 after(async () => { await browser?.close(); server?.kill(); });
 
@@ -32,6 +32,7 @@ test('real rendered QR → image → Rust scanner → IDB → download → reloa
   await Promise.all([sender.goto(url), receiver.goto(url)]);
   for (const page of [sender, receiver]) await page.waitForFunction(() => document.querySelector('#runtime').textContent.includes('ready'));
   const key = '1234567890abcdef'.repeat(4);
+  await sender.selectOption('#security-mode', 'psk'); await receiver.selectOption('#security-mode', 'psk');
   await sender.fill('#key', key); await receiver.fill('#key', key);
   await receiver.click('#tab-receive');
   const original = Buffer.from(Array.from({ length: 1537 }, (_, i) => (i * 79) % 256));
@@ -56,7 +57,7 @@ test('real rendered QR → image → Rust scanner → IDB → download → reloa
   const stream = await download.createReadStream(); const chunks = []; for await (const chunk of stream) chunks.push(chunk);
   assert.deepEqual(Buffer.concat(chunks), original);
   await receiver.reload(); await receiver.waitForFunction(() => document.querySelector('#runtime').textContent.includes('ready'));
-  await receiver.click('#tab-receive'); await receiver.fill('#key', key); await receiver.click('#resume');
+  await receiver.click('#tab-receive'); await receiver.selectOption('#security-mode', 'psk'); await receiver.fill('#key', key); await receiver.click('#resume');
   await receiver.waitForSelector('#result:not([hidden])');
   assert.equal(await receiver.locator('#result-sha').textContent(), expectedHash);
   await sender.click('#stop-send'); await senderContext.close(); await receiverContext.close();
@@ -81,18 +82,19 @@ test('camera pipeline captures synthetic video frames and verifies the file', as
     const canvas = document.createElement('canvas'); canvas.width = canvas.height = 640;
     const ctx = canvas.getContext('2d'); ctx.fillStyle = 'white'; ctx.fillRect(0, 0, 640, 640);
     window.testVideoCanvas = canvas;
-    navigator.mediaDevices.getUserMedia = async () => canvas.captureStream(30);
-    navigator.mediaDevices.enumerateDevices = async () => [];
+    window.testStreamRequests = 0;
+    Object.defineProperty(Object.getPrototypeOf(navigator.mediaDevices), 'getUserMedia', { configurable: true, value: async () => { window.testStreamRequests++; return canvas.captureStream(30); } });
+    Object.defineProperty(Object.getPrototypeOf(navigator.mediaDevices), 'enumerateDevices', { configurable: true, value: async () => [] });
   });
   const sender = await senderContext.newPage(), receiver = await receiverContext.newPage();
   await Promise.all([sender.goto(url), receiver.goto(url)]);
   for (const p of [sender, receiver]) {
     await p.waitForFunction(() => document.querySelector('#runtime').textContent.includes('ready'));
-    await p.fill('#key', 'ab'.repeat(32));
   }
   await sender.setInputFiles('#file', { name: 'camera.bin', mimeType: 'application/octet-stream', buffer: Buffer.from('screen to video to camera to Rust') });
   await sender.selectOption('#preset', '512'); await sender.selectOption('#refreshes', '6');
   await receiver.click('#tab-receive'); await receiver.click('#start-camera');
+  await receiver.waitForFunction(() => window.testStreamRequests === 1);
   await sender.click('#start-send'); await sender.waitForSelector('canvas.qr');
   for (let i = 0; i < 80; i++) {
     const frame = await sender.evaluate(() => document.querySelector('canvas.qr').toDataURL('image/png'));
@@ -114,16 +116,21 @@ test('camera pipeline captures synthetic video frames and verifies the file', as
   await sender.click('#stop-send'); await senderContext.close(); await receiverContext.close();
 });
 
-test('mobile layout, invalid key, and CLEAR opt-in', async () => {
+test('mobile keyless default, truthful send feedback, and optional encryption', async () => {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3 });
   const page = await context.newPage(); await page.goto(url);
   await page.waitForFunction(() => document.querySelector('#runtime').textContent.includes('ready'));
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+  assert.equal(await page.locator('#security-mode').inputValue(), 'clear');
+  assert.equal(await page.locator('#key-settings').isVisible(), false);
   await page.setInputFiles('#file', { name: 'empty.bin', mimeType: 'application/octet-stream', buffer: Buffer.alloc(0) });
+  await page.click('#start-send'); await page.waitForSelector('canvas.qr');
+  await page.waitForFunction(() => document.querySelector('#feedback-title').textContent.includes('QRを表示中'));
+  assert.match(await page.locator('#feedback-help').textContent(), /未確認/);
+  await page.click('#pause-send'); assert.match(await page.locator('#feedback-title').textContent(), /一時停止/);
+  await page.click('#stop-send');
+  await page.selectOption('#security-mode', 'psk');
   await page.click('#start-send'); await page.waitForFunction(() => document.querySelector('#status').classList.contains('error'));
   assert.match(await page.locator('#status').textContent(), /64桁/);
-  await page.check('#clear'); assert.equal(await page.locator('#clear-warning').isVisible(), true);
-  await page.click('#start-send'); await page.waitForSelector('canvas.qr'); await page.click('#stop-send');
-  assert.match(await page.locator('#status').textContent(), /未確認/);
   await context.close();
 });

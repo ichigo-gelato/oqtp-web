@@ -16,13 +16,15 @@
 
 ### Native: `cargo test --release`
 
-5つのテスト関数が成功しました。
+7つのテスト関数が成功しました。
 
 1. **添付wireベクトル**: 正常8件のdecode→encode完全一致、不正3件の拒否、CRC32C check、HKDF object鍵、独立生成された空ファイル暗号文の復号・container復元。
 2. **欠落ありFEC往復**: T=512/1024/2048、600,013-byte非圧縮・複数blockの暗号化転送。sourceをすべて落とし、さらに約1/3の送信機会を落としたrepairから復元。空ファイル、1 byteのCLEAR、1 MiBの圧縮可能データも往復。
 3. **QR画像往復**: v20-M / v27-L / v40-L / v15-Mの予定最大payloadを生成し、整数4倍のRGBA画像をquircsへ入力して生bytes完全一致。00..ffを含むバイナリpayload。
 4. **不正入力**: 異なる鍵、ヘッダとbodyの各byteの1bit反転、すべての位置の切り詰め、末尾余剰、不正なobject長を拒否。
 5. **gzip**: 連結した余剰memberを最終復元で拒否。
+6. **部分進捗**: ブロック未完成・受信1 symbolの時点で収集率が0より大きくなり、送信側のsource表示数も増えることを確認。
+7. **追跡走査比較**: 1280×720の合成画像20枚に、毎回異なるv20-MのQRを同じ位置へ配置。従来の全体走査と追跡走査で全payloadが一致。処理画素数18,432,000→7,130,952（約61%減）。一回のnative release計測は100.97ms→60.30ms（約40%短縮）。同一bitmapの短時間再検出で復号を省略し、追跡失効後の再捕捉も確認。数値は合成画像・nativeの処理時間で、実機カメラの転送速度やiPhoneの温度測定ではありません。
 
 ### Browser: `npm test`
 
@@ -31,8 +33,8 @@
 1. **WASM暗号化転送**: UIから65,537 bytes、約33%欠落のcodec試験を実行して完全一致・SHA検証。
 2. **QRから保存まで**: 実際の送信UIが描画したQRのPNGを、別ブラウザコンテキストの画像取り込みUIで復号。1,537 bytes、日本語名、PSK暗号化、受信候補の承諾、IndexedDB保存、ダウンロードbytes完全一致、リロード後の保存データ再投入・最終SHA一致。
 3. **オフライン**: SWキャッシュ完了後にブラウザをofflineへ変更し、リロード。JS/WASM起動とWASM転送試験を再実行。
-4. **カメラ経路**: getUserMediaをCanvas由来の合成video streamへ差し替え、送信画面のQRをvideoに投入。requestVideoFrameCallback→RGBA取得→Rust復号→検証完了とcamera停止を確認。
-5. **モバイル表示・入力**: 390×844 / DPR 3で横スクロールなし、無効鍵のエラー、CLEAR明示選択時の説明、0-byteファイルの送信、手動停止の「受信完了は未確認」表示。
+4. **カメラ経路**: getUserMediaをCanvas由来の合成video streamへ差し替え、キー入力なしの送信画面のQRをvideoに投入。requestVideoFrameCallback→再利用RGBA領域→Rust追跡復号→検証完了とcamera停止を確認。ChromiumとWebKitで実施。
+5. **モバイル表示・入力**: 390×844 / DPR 3で横スクロールなし、キー不要の既定、0-byte送信、表示中/一時停止と「相手の受信は未確認」の区別、任意の暗号化モードの無効鍵エラー。ChromiumとWebKitで実施。
 
 ### 静的・ビルド確認
 
@@ -49,7 +51,9 @@
 - WASM/Worker初期化、65,537-byte欠落あり転送試験、WASMのMIME、AGPL本文、ビルド対象ソースへのリンク、SW scope、offlineリロードと再試験を確認。
 - 独立したリポジトリだけでテストできるよう、検証ベクトルを `fixtures/OQTP1_wire_vectors.json` に同梱。DATAの末尾ゼロを `pad_to` として圧縮表記していますが、展開後の8正常フレーム・3異常フレームは元の仕様書のfixtureと同じ内容です。
 
-CIでは `main` へのpush時にRustの5テスト、Clippy、fmt、release WASMビルドとChromium/WebKitのPages向け試験を実行し、成功後にGitHub Pagesへデプロイします。
+Pages向け試験にはFullscreen APIを無効にした状態で、390×844いっぱいのページ内最大表示と「全画面を閉じる」の動作確認も含みます。
+
+CIでは `main` へのpush時にRustの7テスト、Clippy、fmt、release WASMビルドとChromium/WebKitのPages向け試験、WebKitでの送受信UI試験を実行し、成功後にGitHub Pagesへデプロイします。
 
 ## 未実施 / 未達の受入条件
 

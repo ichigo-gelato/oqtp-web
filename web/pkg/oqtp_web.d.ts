@@ -11,8 +11,11 @@ export class Engine {
     next_frame(now: number): Uint8Array;
     next_qr(now: number): any;
     reject(): void;
+    reserve_camera_buffer(width: number, height: number): number;
     result_bytes(): Uint8Array;
     scan(rgba: Uint8Array | number[], width: number, height: number): any;
+    scan_camera_buffer(width: number, height: number, now: number): any;
+    scan_frame(rgba: Uint8Array | number[], width: number, height: number, now: number): any;
     snapshot(): any;
     start_send(file: Uint8Array | number[], name: string, mime: string, t: number, compress: boolean): any;
     take_writes(): any;
@@ -30,8 +33,11 @@ export interface InitOutput {
     readonly engine_next_frame: (a: number, b: number) => [number, number, number, number];
     readonly engine_next_qr: (a: number, b: number) => [number, number, number];
     readonly engine_reject: (a: number) => void;
+    readonly engine_reserve_camera_buffer: (a: number, b: number, c: number) => [number, number, number];
     readonly engine_result_bytes: (a: number) => [number, number, number, number];
     readonly engine_scan: (a: number, b: number, c: number, d: number, e: number) => [number, number, number];
+    readonly engine_scan_camera_buffer: (a: number, b: number, c: number, d: number) => [number, number, number];
+    readonly engine_scan_frame: (a: number, b: number, c: number, d: number, e: number, f: number) => [number, number, number];
     readonly engine_snapshot: (a: number) => [number, number, number];
     readonly engine_start_send: (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number, i: number) => [number, number, number];
     readonly engine_take_writes: (a: number) => [number, number, number];

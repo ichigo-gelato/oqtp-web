@@ -35,6 +35,15 @@ test('Pages subpath: WASM, source/license links, scoped cache, and offline resta
     await page.waitForFunction(() => document.querySelector('#runtime').textContent.includes('ready'));
     assert.equal(await page.evaluate(() => isSecureContext && !!navigator.mediaDevices?.getUserMedia), true);
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+    assert.equal(await page.locator('#security-mode').inputValue(), 'clear');
+    // iPhone may expose no usable element Fullscreen API: CSS expansion must work independently.
+    await page.evaluate(() => Object.defineProperty(document, 'fullscreenEnabled', { configurable: true, value: false }));
+    await page.click('#fullscreen');
+    assert.equal(await page.locator('#stage').evaluate(el => el.classList.contains('expanded')), true);
+    const bounds = await page.locator('#stage').boundingBox();
+    assert.equal(Math.round(bounds.width), 390); assert.equal(Math.round(bounds.height), 844);
+    await page.click('#exit-fullscreen');
+    assert.equal(await page.locator('#stage').evaluate(el => el.classList.contains('expanded')), false);
     const metadata = await page.evaluate(() => fetch('./source.json').then(r => r.json()));
     assert.equal(metadata.license, 'AGPL-3.0-or-later');
     assert.equal(await page.locator('#source-link').getAttribute('href'), metadata.url);

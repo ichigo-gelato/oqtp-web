@@ -148,6 +148,10 @@ pub struct Snapshot {
     pub unique: usize,
     pub duplicates: usize,
     pub recovered: usize,
+    pub symbol_size: usize,
+    pub collected_symbols: usize,
+    pub required_symbols: usize,
+    pub collection_percent: f64,
     pub secure: bool,
     pub compressed: bool,
     pub name: Option<String>,
@@ -157,6 +161,8 @@ pub struct Snapshot {
     pub sender_wire: usize,
     pub sender_blocks: usize,
     pub sender_compressed: bool,
+    pub sender_source_shown: usize,
+    pub sender_source_total: usize,
 }
 pub struct Receiver {
     manifest: Option<Manifest>,
@@ -268,25 +274,37 @@ impl Receiver {
         if n < k || (!(n - k).is_multiple_of(8) && n < 2 * k + 64) {
             return Ok(());
         }
-        self.lru.retain(|&v| v != i);
-        self.lru.push(i);
-        if !self.decoders.contains_key(&i) && self.decoders.len() >= 4 {
-            let oldest = self.lru.remove(0);
-            self.decoders.remove(&oldest);
-        }
-        // Only rebuild after LRU eviction; otherwise feed newly accepted symbols.
-        let (mut dec, mut fed) = self
-            .decoders
-            .remove(&i)
-            .unwrap_or_else(|| (Decoder::new(oti(m, i)), HashSet::new()));
         let mut result = None;
-        for (&e, b) in symbols.iter() {
-            if !fed.insert(e) {
-                continue;
+        if (0..k as u32).all(|e| symbols.contains_key(&e)) {
+            // All systematic symbols are present: avoid building a FEC matrix.
+            let mut block = Vec::with_capacity(k * m.t);
+            for e in 0..k as u32 {
+                block.extend_from_slice(&symbols[&e]);
             }
-            if let Some(v) = dec.decode(EncodingPacket::new(PayloadId::new(0, e), b.clone())) {
-                result = Some(v);
-                break;
+            result = Some(block);
+        } else {
+            self.lru.retain(|&v| v != i);
+            self.lru.push(i);
+            if !self.decoders.contains_key(&i) && self.decoders.len() >= 4 {
+                let oldest = self.lru.remove(0);
+                self.decoders.remove(&oldest);
+            }
+            // Only rebuild after LRU eviction; otherwise feed newly accepted symbols.
+            let (mut dec, mut fed) = self
+                .decoders
+                .remove(&i)
+                .unwrap_or_else(|| (Decoder::new(oti(m, i)), HashSet::new()));
+            for (&e, b) in symbols.iter() {
+                if !fed.insert(e) {
+                    continue;
+                }
+                if let Some(v) = dec.decode(EncodingPacket::new(PayloadId::new(0, e), b.clone())) {
+                    result = Some(v);
+                    break;
+                }
+            }
+            if result.is_none() {
+                self.decoders.insert(i, (dec, fed));
             }
         }
         if let Some(mut block) = result {
@@ -296,7 +314,6 @@ impl Receiver {
             self.decoders.remove(&i);
             self.lru.retain(|&v| v != i);
         } else {
-            self.decoders.insert(i, (dec, fed));
             if n >= 2 * k + 64 {
                 self.symbols.remove(&i);
                 self.decoders.remove(&i);
@@ -320,6 +337,19 @@ impl Receiver {
     }
     pub fn snapshot(&self, s: Option<&Sender>) -> Snapshot {
         let m = self.manifest.as_ref();
+        let required_symbols = m.map_or(0, |m| m.w.div_ceil(m.t));
+        let collected_symbols = m.map_or(0, |m| {
+            (0..m.blocks)
+                .map(|i| {
+                    let k = m.block_len(i).div_ceil(m.t);
+                    if self.blocks.contains_key(&i) {
+                        k
+                    } else {
+                        self.symbols.get(&i).map_or(0, |v| v.len().min(k))
+                    }
+                })
+                .sum::<usize>()
+        });
         Snapshot {
             phase: if self.frozen.is_some() {
                 "ERROR"
@@ -341,6 +371,16 @@ impl Receiver {
             unique: self.unique,
             duplicates: self.duplicates,
             recovered: self.blocks.values().map(Vec::len).sum(),
+            symbol_size: m.map_or(0, |m| m.t),
+            collected_symbols,
+            required_symbols,
+            collection_percent: if self.result.is_some() {
+                100.0
+            } else if required_symbols == 0 {
+                0.0
+            } else {
+                (100.0 * collected_symbols as f64 / required_symbols as f64).min(99.0)
+            },
             secure: m.is_some_and(|m| m.secure),
             compressed: m.is_some_and(|m| m.compressed),
             name: self.result.as_ref().map(|r| r.name.clone()),
@@ -350,6 +390,14 @@ impl Receiver {
             sender_wire: s.map_or(0, |s| s.manifest.w),
             sender_blocks: s.map_or(0, |s| s.manifest.blocks),
             sender_compressed: s.is_some_and(|s| s.manifest.compressed),
+            sender_source_shown: s.map_or(0, |s| {
+                s.source
+                    .iter()
+                    .enumerate()
+                    .map(|(i, &n)| n.min(s.manifest.block_len(i).div_ceil(s.manifest.t)))
+                    .sum()
+            }),
+            sender_source_total: s.map_or(0, |s| s.manifest.w.div_ceil(s.manifest.t)),
         }
     }
 }

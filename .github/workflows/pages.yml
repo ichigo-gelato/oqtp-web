@@ -61,6 +61,10 @@ jobs:
         env:
           BROWSER_ENGINE: webkit
         run: npm run test:pages
+      - name: Check transfer UI and camera pipeline in WebKit
+        env:
+          BROWSER_ENGINE: webkit
+        run: npm test
       - name: Configure GitHub Pages
         if: github.event_name != 'pull_request'
         uses: actions/configure-pages@v5

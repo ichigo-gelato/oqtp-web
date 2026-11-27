@@ -22,7 +22,7 @@ if not re.fullmatch(r'[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+', repository) or not re.fu
     'license': 'AGPL-3.0-or-later',
 }) + '\n')
 (ROOT / 'web' / '.nojekyll').write_text('')
-assets = ['index.html', 'style.css', 'app.js', 'worker.js', 'storage.js', 'icon.svg',
+assets = ['index.html', 'style.css', 'interface.css', 'app.js', 'worker.js', 'storage.js', 'icon.svg',
           'manifest.webmanifest', 'pkg/oqtp_web.js', 'pkg/oqtp_web_bg.wasm',
           'LICENSE.txt', 'THIRD_PARTY_NOTICES.md', 'source.json']
 digest = hashlib.sha256()
