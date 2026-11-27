@@ -1,0 +1,142 @@
+# OQTP Web — 光で、ファイルを。
+
+画面に表示するQRをカメラで読み取り、ネットワークを転送路として使わずにファイルを復元するブラウザアプリです。フォルダ内の各READMEと、親フォルダの「統合QR光学転送システム OQTP/1 実装仕様書 v1.0」を参照して新規実装しました。
+
+**現在の実装は、一方向転送の動作可能なプレビューです。仕様書全体への適合を宣言するリリースではありません。** 実装済み・未実装の範囲は下記にまとめています。
+
+## すぐに起動
+
+この `oqtp-web/` フォルダで実行します。
+
+```sh
+python3 scripts/serve.py
+```
+
+**http://127.0.0.1:8080** を開いてください。`web/pkg/` にビルド済みのWASMと接着JSを含めているため、利用時のRust・Node.js・npm installは不要です。HTMLファイルの直接ダブルクリックではなく、このローカルサーバーから開きます。
+
+ポートを変更する場合:
+
+```sh
+python3 scripts/serve.py --port 8765
+```
+
+### 別の端末・スマートフォンで使う
+
+カメラにはHTTPS、またはその端末自身のlocalhostが必要です。`http://PCのLANアドレス:8080` はスマートフォンでカメラを使用できる配信方法ではありません。
+
+- `web/` の内容を信頼されたHTTPSの静的ホストへ配置し、両端末で同じURLを開いてください。
+- 自前の証明書を使う場合、配信先端末で信頼され、アクセスするホスト名に対応した証明書を指定できます。
+
+```sh
+python3 scripts/serve.py --host 0.0.0.0 --port 8443 --cert /path/to/cert.pem --key /path/to/key.pem
+```
+
+配信サーバーは静的ファイルを提供するだけです。アップロードAPIはありません。Service Workerが初回の資産保存を終えれば、通信を切って再起動しても利用できます。静的ホストでも、付属サーバーの `scripts/serve.py` と同等のCSP・MIME設定を推奨します。
+
+## 操作手順
+
+### 送信側
+
+1. 「送信する」を選びます。
+2. 「キーを生成」を押し、64桁の共有キーを別の手段で受信端末にも設定します。キーをこの転送のQRに混ぜて表示することはありません。
+3. ファイルを選択またはドロップします。
+4. 最初は「保守的」「QR 1個」「3〜6 refresh」で試すと、画面のQRを大きく、長く表示できます。
+5. 「送信を開始」。必要に応じて全画面にしてください。
+6. 受信側で「受信・SHA-256検証が完了しました」と出たら「送信終了」を押します。
+
+一方向転送なので、送信側は自動終了しません。「一時停止」からの再開では同じセッション・object・ESIを保持します。「送信終了」後の再開始やページの再読み込みでは新しいセッションになります。
+
+### 受信側
+
+1. 「受信する」を選び、送信側と同じ共有キーを入力します。
+2. 「カメラを起動」を押し、QRの白い余白も含めて画面に収めます。
+3. 受信候補のサイズ・暗号化表示を確認し、「この転送を受信」を押します。
+4. ファイルが復元されるまでカメラを向けてください。取りこぼしたフレームは循環するsourceと追加repairから補います。
+5. SHA-256検証完了後に「ファイルを保存」を押します。File System Access APIが使える場合は保存ダイアログへ書き出し、それ以外はブラウザのダウンロード機能を使用します。
+
+「QR画像を読み込む」でも、スクリーンショット等の静止画像から同じRust復号器でフレームを取り込めます。
+
+### 中断・再開・削除
+
+- 「カメラを停止」は撮影を止めます。受信状態はメモリに保持します。
+- 「受信を終了（保存データは保持）」は画面の受信を終了し、設定や役割を変更可能にします。
+- リロード後は同じ共有キーを再入力し、保存セッションを選び「再開」。保存済みフレームをCRC・MAC・manifest整合性を検証しながら再投入します。未完ならカメラを起動して続きを受信します。
+- 「削除」は選択したセッションのIndexedDBデータを削除します。
+- 鍵を忘れた場合、暗号化された受信ログから元ファイルを取り出せません。ブラウザのストレージ消去・evictionでも再開できなくなります。
+
+## 実装済み
+
+| 領域 | 内容 |
+|---|---|
+| wire | 88-byteヘッダ、BE整数、CRC32C、方向別HMAC、MID、manifest、DATAの意味検査 |
+| object | OQC1 container、ファイル名・MIME・サイズ・SHA、規定閾値でのgzip採用 |
+| 暗号 | 32-byte PSK、HKDF-SHA-256、ChaCha20-Poly1305、Web Crypto由来の乱数、鍵のzeroize |
+| FEC | raptorq 2.0.2、T=512/1024/2048、外側512-symbol block分割、OTI固定、source/repair循環、32フレーム単位の公平巡回 |
+| QR | qrcodegen 1.8.0、quircs 0.10.3、Byte segment、生bytes、固定版/ECC、4-module余白、整数拡大、1/2/4 QR |
+| 受信 | 利用者による候補承諾、重複除去、MAC検査後のFEC投入、object SHA→AEAD→gzip→container→file SHA検証 |
+| UI | 日本語、ファイル選択・ドロップ、速度・密度変更、一時停止、全画面、カメラ選択、画像取り込み、ダウンロード |
+| 保存 | Rust生成キー・検証済みframe bytesのIndexedDB保存、32件/100ms目安のバッチ、再読込復元、最大8保存セッション |
+| オフライン | 外部CDNなし、静的JS/CSS/WASMの一括キャッシュ、既存クライアント使用中はSW更新を待機 |
+
+通信形式・暗号・FEC・QR生成/復号はRustです。JavaScriptはDOM、Canvas、カメラ、Workerメッセージ、IndexedDB、保存API、SWの接続を担当します。カメラ走査は制御Worker内で1件ずつ行い、busy中のカメラフレームをキューに溜めず破棄します。
+
+### 仕様との差分・今後の実装対象
+
+- **ONEWAYのみ**。BEACON/ACK/CLOSE/CANCELの状態処理、AUTO/PREFER_BIDIR、自動速度調整、逆経路復帰は未実装です。wire codecのfixture試験で制御フレームのバイト整合性は検査しますが、制御プロトコルとしては使用しません。
+- 保存形式はプレビュー固有の「manifest＋認証済みDATAログ」です。仕様書のsessions/symbols/blocks/sender/results分割、blockコミット通知、採番予約、送信objectの永続化は未実装です。旧プレビュー保存形式との将来互換は保証しません。
+- 送信側はリロードをまたいで再開できません。送信中の内容はメモリに保持されます。
+- 走査Workerの並列化、ROI追跡、低メモリストリーミング最終検証、50ms以内のgzipジョブ分割、Workerの自動再起動、30日経過データの自動削除は未実装です。
+- 入力上限は64 MiB。**実ブラウザ/実機で64 MiB転送、512 MiBメモリ予算、速度目標を検証した結果はありません**。検証範囲は [TESTING.md](TESTING.md) を参照してください。
+- メモリ上の復元ブロック数とIndexedDBのコミット済みブロック数を分離していません。双方向ACKを実装する際は、コミット前の進捗をACKに使用しないよう変更が必要です。
+- 旧3製品とのwire互換、複数ファイル/フォルダ、カラーQR、動画/GIF出力、native UIは対象外です。
+
+## ソース構成
+
+```text
+src/wire.rs       固定wire形式・CRC32C・HKDF/HMAC・manifest検査
+src/object.rs     container・gzip・AEAD・最終検証・表示名の安全化
+src/transfer.rs   source/repairスケジューラ・受信器・LRUデコーダ
+src/qr.rs         QR matrix生成・RGBA→luma・QR復号
+src/lib.rs        wasm-bindgen API
+src/tests.rs      native試験
+web/app.js        UI・Canvas・カメラ・保存ダイアログ
+web/worker.js     WASM制御と永続化のI/O接着
+web/storage.js    IndexedDB adapter
+web/sw.js         オフラインキャッシュ
+web/pkg/          ビルド済みWASM・生成JS・型定義
+scripts/serve.py  CSP付きHTTP/HTTPS静的サーバー
+scripts/build.py  WASMビルド・内容ハッシュによるSWバージョン・SHA256SUMS
+tests/           Chromeによるブラウザ試験
+```
+
+## ビルド・試験
+
+開発用の要件:
+
+- Rust **1.100.0**（`rust-toolchain.toml`で固定）と `wasm32-unknown-unknown`
+- wasm-pack **0.15.1**
+- Python 3
+- ブラウザ試験のみ: Node.js、npm、Google Chrome
+
+```sh
+rustup target add wasm32-unknown-unknown
+python3 scripts/build.py
+```
+
+`npm run build` も同じビルドを実行します。Cargo.lockを使用し、生成した資産の内容ハッシュでService Workerのキャッシュ名を更新します。ビルド後は `web/` 全体を一緒に配置してください。HTMLやJSのみを手作業で配置すると、以前のキャッシュが残るため、変更後はビルドしてください。
+
+```sh
+cargo test --release --locked
+cargo clippy --all-targets --locked -- -D warnings
+cargo fmt --check
+npm ci
+npm test
+```
+
+ブラウザ試験は `127.0.0.1:18080` にサーバーを一時起動します。Playwrightの `channel: 'chrome'` を使用するため、Google Chromeをインストールしてください。
+
+画面下部の「ブラウザ内の転送テストを実行」では、65,537 bytesの暗号化転送に約33%の決定的フレーム欠落を入れてWASM内で復元検証できます。これはQR画像・カメラを通さないcodec試験で、実機転送速度の測定ではありません。
+
+## ライセンス
+
+新規コードは [MIT](LICENSE) です。既存3プロジェクトのソースや画像資産をコピーせず、仕様とライブラリAPIから作成しています。依存ライブラリのライセンスは [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) と各crateを参照してください。

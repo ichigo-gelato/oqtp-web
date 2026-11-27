@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0c1724">
+  <meta name="description" content="画面とカメラだけでファイルを転送する、ローカル完結のQR転送アプリ。">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./style.css">
+  <title>OQTP — 光で、ファイルを。</title>
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header><a class="brand" href="./"><span class="brand-mark">▦</span> OQTP <span class="tag">LOCAL TRANSFER</span></a><span id="runtime" class="pill">エンジン準備中</span></header>
+  <main>
+    <section class="intro"><span class="eyebrow">SCREEN → CAMERA</span><h1>光で、ファイルを。</h1><p>送る画面に、カメラを向けるだけ。<br class="mobile">ファイルはサーバーを通りません。</p></section>
+    <div class="workspace">
+      <aside class="panel controls">
+        <nav class="tabs" aria-label="転送の役割"><button id="tab-send" class="active" aria-selected="true">送信する <span>↗</span></button><button id="tab-receive" aria-selected="false">受信する <span>↙</span></button></nav>
+        <fieldset id="security"><legend><span class="step">01</span> 共有キーを設定</legend><p class="hint">両方の端末に同じキーを入力してください。</p><label for="key">共有キー（64桁の16進数）</label><div class="key-input"><input id="key" type="password" autocomplete="off" spellcheck="false" placeholder="共有キーを入力" maxlength="64"><button id="reveal" class="icon-button" aria-label="共有キーを表示">◉</button></div><div class="button-row"><button id="generate" class="secondary">キーを生成</button><button id="copy" class="secondary">コピー</button></div><label class="check"><input id="clear" type="checkbox">暗号化せずに転送する（CLEAR）</label><p id="clear-warning" class="warning" hidden>撮影できる人が読み取り・改ざんできます。</p></fieldset>
+        <div id="send-controls">
+          <fieldset><legend><span class="step">02</span> ファイルを選択</legend><label class="drop-zone" id="drop-zone" for="file"><span class="file-symbol">↥</span><strong id="file-name">ファイルをドロップ</strong><span id="file-info">またはクリックして選択 · 最大64 MiB</span><input id="file" type="file"></label></fieldset>
+          <fieldset><legend><span class="step">03</span> 表示を調整</legend><label for="preset">QRの密度</label><select id="preset"><option value="512">保守的 · v20-M / 512 bytes</option><option value="1024" selected>標準 · v27-L / 1024 bytes</option><option value="2048">高速 · v40-L / 2048 bytes</option></select><div class="two-columns"><div><label for="codes">QRの数</label><select id="codes"><option value="1">1個</option><option value="2">2個</option><option value="4">4個</option></select></div><div><label for="refreshes">表示の長さ</label><select id="refreshes"><option value="2">2 refresh（約30 fps）</option><option value="3">3 refresh（約20 fps）</option><option value="4">4 refresh（約15 fps）</option><option value="6">6 refresh（約10 fps）</option><option value="12">12 refresh（約5 fps）</option></select></div></div><label class="check"><input id="compress" type="checkbox" checked>効果がある場合だけgzip圧縮</label></fieldset>
+          <button id="start-send" class="primary" disabled>送信を開始 <span>→</span></button><div class="button-row"><button id="pause-send" class="secondary" disabled>一時停止</button><button id="stop-send" class="secondary" disabled>送信終了</button></div>
+        </div>
+        <div id="receive-controls" hidden>
+          <fieldset><legend><span class="step">02</span> 送信画面をスキャン</legend><p class="hint">カメラにQR全体を収め、端末を静止させてください。受信候補を確認してから受信を開始します。</p><label for="camera">カメラ</label><select id="camera"><option value="">背面カメラ（自動）</option></select><button id="start-camera" class="primary">カメラを起動 <span>◎</span></button><button id="stop-camera" class="secondary" disabled>カメラを停止</button><label for="image" class="image-label">QR画像を読み込む<input id="image" type="file" accept="image/*"></label></fieldset>
+          <fieldset><legend><span class="step">03</span> 保存データから再開</legend><label for="sessions">このブラウザの受信セッション</label><select id="sessions"><option value="">保存されたデータはありません</option></select><div class="button-row"><button id="resume" class="secondary">再開</button><button id="delete-session" class="secondary">削除</button></div><p class="hint">再開には同じ共有キーが必要です。共有キーとカメラ画像は保存しません。</p><button id="end-receive" class="secondary">受信を終了（保存データは保持）</button></fieldset>
+        </div>
+      </aside>
+      <section class="panel stage-panel" aria-label="転送状況">
+        <div class="stage-heading"><div><span class="eyebrow" id="stage-label">TRANSMITTER</span><h2 id="stage-title">送信の準備</h2></div><button id="fullscreen" class="secondary compact">全画面 ⛶</button></div>
+        <div id="stage" class="stage"><div id="idle" class="empty-state"><div class="optical-icon"><span></span><span></span><span></span><i>↗</i></div><h3 id="idle-title">ここにQRが表示されます</h3><p id="idle-help">キーとファイルを設定して、送信を開始してください。</p></div><div id="qr-grid" hidden></div><video id="video" autoplay muted playsinline hidden></video><span id="camera-overlay" hidden>送信端末のQRを枠内に合わせてください</span></div>
+        <div id="offer" class="notice" hidden><strong>受信候補が見つかりました</strong><p id="offer-info"></p><div class="button-row"><button id="accept" class="primary">この転送を受信</button><button id="reject" class="secondary">閉じる</button></div></div>
+        <div id="result" class="notice success" hidden><strong>受信・SHA-256検証が完了しました</strong><p id="result-name"></p><button id="download" class="primary">ファイルを保存 ↓</button><details><summary>SHA-256</summary><code id="result-sha"></code></details></div>
+        <div class="stats"><div><span id="stat1-label">表示したQR</span><strong id="stat1">—</strong></div><div><span id="stat2-label">転送サイズ</span><strong id="stat2">—</strong></div><div><span id="stat3-label">経過時間</span><strong id="stat3">—</strong></div></div>
+        <div class="progress-row"><span id="progress-label">準備完了を待っています</span><span id="progress-value"></span></div><progress id="progress" max="100" value="0"></progress><p id="detail" class="hint">OQTP/1 · 一方向転送 · Rust / WebAssembly</p>
+      </section>
+    </div>
+    <div id="status" role="status" aria-live="polite">初回読み込み後はオフラインで利用できます。</div>
+    <section class="how"><div><span>01 / LOCAL</span><h3>データは光だけで移動</h3><p>送信画面のQRを別の端末で撮影。転送のためのネットワーク接続は不要です。</p></div><div><span>02 / RESILIENT</span><h3>取りこぼしても、続きから</h3><p>RaptorQで失われたフレームを補完。受信済みデータはブラウザ内に保存します。</p></div><div><span>03 / VERIFIED</span><h3>検証してから、保存</h3><p>既定でPSK認証と暗号化。復元ファイルはSHA-256を照合してから保存できます。</p></div></section>
+  </main>
+  <footer><span>OQTP/1 <span class="muted">/</span> Browser Preview 0.1</span><button id="self-test" class="text-button">ブラウザ内の転送テストを実行 ↗</button><span>画面とカメラで、つながる。</span></footer>
+</body>
+</html>

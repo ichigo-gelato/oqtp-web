@@ -1,0 +1,57 @@
+# 動作確認記録
+
+実施日: 2026-11-27
+
+## 環境
+
+- macOS / Apple Silicon
+- Rust 1.100.0、wasm32-unknown-unknown
+- wasm-pack 0.15.1
+- Node.js 26.13.1
+- Python 3.9.6
+- Google Chrome 158.0.8127.89 / Playwright、headless
+- 正確な依存解決はCargo.lock、package-lock.jsonを参照
+
+## PASS
+
+### Native: `cargo test --release`
+
+5つのテスト関数が成功しました。
+
+1. **添付wireベクトル**: 正常8件のdecode→encode完全一致、不正3件の拒否、CRC32C check、HKDF object鍵、独立生成された空ファイル暗号文の復号・container復元。
+2. **欠落ありFEC往復**: T=512/1024/2048、600,013-byte非圧縮・複数blockの暗号化転送。sourceをすべて落とし、さらに約1/3の送信機会を落としたrepairから復元。空ファイル、1 byteのCLEAR、1 MiBの圧縮可能データも往復。
+3. **QR画像往復**: v20-M / v27-L / v40-L / v15-Mの予定最大payloadを生成し、整数4倍のRGBA画像をquircsへ入力して生bytes完全一致。00..ffを含むバイナリpayload。
+4. **不正入力**: 異なる鍵、ヘッダとbodyの各byteの1bit反転、すべての位置の切り詰め、末尾余剰、不正なobject長を拒否。
+5. **gzip**: 連結した余剰memberを最終復元で拒否。
+
+### Browser: `npm test`
+
+5つのテストが成功しました。
+
+1. **WASM暗号化転送**: UIから65,537 bytes、約33%欠落のcodec試験を実行して完全一致・SHA検証。
+2. **QRから保存まで**: 実際の送信UIが描画したQRのPNGを、別ブラウザコンテキストの画像取り込みUIで復号。1,537 bytes、日本語名、PSK暗号化、受信候補の承諾、IndexedDB保存、ダウンロードbytes完全一致、リロード後の保存データ再投入・最終SHA一致。
+3. **オフライン**: SWキャッシュ完了後にブラウザをofflineへ変更し、リロード。JS/WASM起動とWASM転送試験を再実行。
+4. **カメラ経路**: getUserMediaをCanvas由来の合成video streamへ差し替え、送信画面のQRをvideoに投入。requestVideoFrameCallback→RGBA取得→Rust復号→検証完了とcamera停止を確認。
+5. **モバイル表示・入力**: 390×844 / DPR 3で横スクロールなし、無効鍵のエラー、CLEAR明示選択時の説明、0-byteファイルの送信、手動停止の「受信完了は未確認」表示。
+
+### 静的・ビルド確認
+
+- `cargo clippy --all-targets -- -D warnings`
+- `cargo fmt --check`
+- release WASMの生成
+- ブラウザ試験はCSP付きの付属サーバーで実行
+
+## 未実施 / 未達の受入条件
+
+上記は統合仕様書の全受入項目の合格を意味しません。
+
+- 実際のディスプレイ→実カメラによる転送、iOS Safari・Android・Firefoxでの確認
+- 64 MiBファイルの実ブラウザ転送・メモリ測定・保存容量評価
+- 仕様の100 seed消失/重複/順序シャッフル試験、独立RaptorQ実装とのrepair symbol照合
+- 全40版のQR、回転・遠近・ぼけfixtureの一覧試験
+- クラッシュ境界/電源断、quota不足の障害注入、部分受信の強制終了からの復旧試験
+- 双方向状態機械・ACK整合性・送信側永続化（機能自体が未実装）
+- RFC 8439/5869の公式全ベクトル、第三者セキュリティレビュー
+- 性能目標の10-run計測、端末別の成功率、温度・電力
+
+そのため、実測速度・全端末対応・仕様完全準拠を示す数値や表現は掲載していません。
