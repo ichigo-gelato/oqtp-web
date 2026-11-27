@@ -7,11 +7,14 @@ use crate::{
 #[test]
 fn supplied_wire_vectors() {
     let v: serde_json::Value =
-        serde_json::from_str(include_str!("../../OQTP1_wire_vectors.json")).unwrap();
+        serde_json::from_str(include_str!("../fixtures/OQTP1_wire_vectors.json")).unwrap();
     let psk = hex::decode(v["common"]["psk_hex"].as_str().unwrap()).unwrap();
     assert_eq!(crc32c(b"123456789"), 0xe3069283);
     for case in v["valid_frames"].as_array().unwrap() {
-        let bytes = hex::decode(case["frame_hex"].as_str().unwrap()).unwrap();
+        let mut bytes = hex::decode(case["frame_hex"].as_str().unwrap()).unwrap();
+        if let Some(length) = case["pad_to"].as_u64() {
+            bytes.resize(length as usize, 0);
+        }
         let frame = Frame::decode(&bytes, Some(&psk)).unwrap();
         assert_eq!(
             frame

@@ -3,7 +3,11 @@
   "type": "module",
   "description": "Browser-based OQTP/1 one-way optical file transfer using a pure Rust WASM core",
   "version": "0.1.0",
-  "license": "MIT",
+  "license": "AGPL-3.0-or-later",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ichigo-gelato/oqtp-web"
+  },
   "files": [
     "oqtp_web_bg.wasm",
     "oqtp_web.js",

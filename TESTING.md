@@ -41,6 +41,16 @@
 - release WASMの生成
 - ブラウザ試験はCSP付きの付属サーバーで実行
 
+### GitHub Pages向け追加確認
+
+- `npm run test:pages`: リポジトリ名と同じ `/oqtp-web/` サブパスで配信し、390×844のモバイル画面で確認。
+- Chromium（Google Chrome）とWebKit 27.2の両方でPASS。WebKitはSafariのブラウザエンジンであり、iPhone実機テストそのものではありません。
+- Pythonサーバーの独自HTTPヘッダーなしで、HTML内のCSPを使用。
+- WASM/Worker初期化、65,537-byte欠落あり転送試験、WASMのMIME、AGPL本文、ビルド対象ソースへのリンク、SW scope、offlineリロードと再試験を確認。
+- 独立したリポジトリだけでテストできるよう、検証ベクトルを `fixtures/OQTP1_wire_vectors.json` に同梱。DATAの末尾ゼロを `pad_to` として圧縮表記していますが、展開後の8正常フレーム・3異常フレームは元の仕様書のfixtureと同じ内容です。
+
+CIでは `main` へのpush時にRustの5テスト、Clippy、fmt、release WASMビルドとChromium/WebKitのPages向け試験を実行し、成功後にGitHub Pagesへデプロイします。
+
 ## 未実施 / 未達の受入条件
 
 上記は統合仕様書の全受入項目の合格を意味しません。

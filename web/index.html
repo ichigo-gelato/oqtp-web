@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' blob: data:; media-src 'self' blob:; worker-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="theme-color" content="#0c1724">
   <meta name="description" content="画面とカメラだけでファイルを転送する、ローカル完結のQR転送アプリ。">
   <link rel="icon" href="./icon.svg" type="image/svg+xml">
@@ -41,6 +42,6 @@
     <div id="status" role="status" aria-live="polite">初回読み込み後はオフラインで利用できます。</div>
     <section class="how"><div><span>01 / LOCAL</span><h3>データは光だけで移動</h3><p>送信画面のQRを別の端末で撮影。転送のためのネットワーク接続は不要です。</p></div><div><span>02 / RESILIENT</span><h3>取りこぼしても、続きから</h3><p>RaptorQで失われたフレームを補完。受信済みデータはブラウザ内に保存します。</p></div><div><span>03 / VERIFIED</span><h3>検証してから、保存</h3><p>既定でPSK認証と暗号化。復元ファイルはSHA-256を照合してから保存できます。</p></div></section>
   </main>
-  <footer><span>OQTP/1 <span class="muted">/</span> Browser Preview 0.1</span><button id="self-test" class="text-button">ブラウザ内の転送テストを実行 ↗</button><span>画面とカメラで、つながる。</span></footer>
+  <footer><span>OQTP/1 <span class="muted">/</span> Browser Preview 0.1<br>© 2026 OQTP Web contributors · 無保証<br><a href="./LICENSE.txt">AGPL-3.0-or-later（再配布・改変可）</a> · <a id="source-link" href="https://github.com/ichigo-gelato/oqtp-web">ソースコード</a> · <a href="./THIRD_PARTY_NOTICES.md">依存ライセンス</a></span><button id="self-test" class="text-button">ブラウザ内の転送テストを実行 ↗</button><span>画面とカメラで、つながる。</span></footer>
 </body>
 </html>

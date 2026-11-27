@@ -4,7 +4,37 @@
 
 **現在の実装は、一方向転送の動作可能なプレビューです。仕様書全体への適合を宣言するリリースではありません。** 実装済み・未実装の範囲は下記にまとめています。
 
-## すぐに起動
+## iPhoneから開く（インストール不要）
+
+**公開URL: https://ichigo-gelato.github.io/oqtp-web/**
+
+iPhoneのSafariと送信側のPCで、上記と同じURLを開いてください。Python・Rust・Node.jsのインストールは不要です。HTTPSで配信されるため、Safariのカメラ権限を許可して受信できます。
+
+1. PCで「キーを生成」、小さなファイルを選びます。
+2. iPhoneで「受信する」を選び、同じ共有キーを貼り付けます。
+3. 初回はPCを「保守的」「QR 1個」「6 refresh」にして「送信を開始」。
+4. iPhoneの「カメラを起動」を押して許可し、PCのQRを撮影します。
+5. 候補が表示されたら「この転送を受信」。検証完了後に「ファイルを保存」を押します。Safariのダウンロードは「ファイル」アプリのダウンロードフォルダ等で確認してください。
+
+Safariで直接開いてください。SNS等のアプリ内ブラウザではカメラや保存の利用に制限があることがあります。最初は数KiBの小さなファイルで確認できます。端末が1台だけでも、画面下部の「ブラウザ内の転送テストを実行」でWASM動作を確認できます。
+
+### GitHub Actions / Pagesの仕組み
+
+`.github/workflows/pages.yml` が `main` へのpushと手動実行に対応しています。
+
+1. GitHubのUbuntu環境に固定版Rustとwasm-packを用意。
+2. Rustのテスト・静的チェックを実行。
+3. RustからWASMをビルドし、`web/` にHTML/CSS/JS/WASM・ライセンス・ソース情報を準備。
+4. ChromiumとWebKitで、リポジトリ名のサブパス配信・WASM起動・オフライン再起動を確認。
+5. `web/` だけをGitHub Pagesへ公開。
+
+実行時は完全な静的サイトです。Actionsがビルドし、PagesがHTTPSでファイルを配信します。Pythonは開発用サーバーおよびCIのビルドスクリプトとして使うだけで、iPhoneにも公開サイトのサーバーにも不要です。
+
+公開状況は [GitHub Actions](https://github.com/ichigo-gelato/oqtp-web/actions/workflows/pages.yml) で確認できます。以後 `main` に変更をpushするとテスト後に自動更新されます。既存の転送中タブへのSW更新は待機するため、新版を使うときは一度すべてのタブ・ホーム画面版を閉じてから開き直してください。
+
+別のリポジトリへforkする場合は、**Settings → Pages → Build and deployment → Source → GitHub Actions** を選び、Actionsからこのワークフローを実行します。公開URLは `https://<owner>.github.io/<repository>/` です。パスは相対参照なのでリポジトリ名を変更しても利用できます。ビルド時のソースリンクもActionsのリポジトリ名・commit SHAへ自動設定されます。
+
+## ローカルで起動（開発用）
 
 この `oqtp-web/` フォルダで実行します。
 
@@ -12,7 +42,7 @@
 python3 scripts/serve.py
 ```
 
-**http://127.0.0.1:8080** を開いてください。`web/pkg/` にビルド済みのWASMと接着JSを含めているため、利用時のRust・Node.js・npm installは不要です。HTMLファイルの直接ダブルクリックではなく、このローカルサーバーから開きます。
+**http://127.0.0.1:8082** を開いてください。`web/pkg/` にビルド済みのWASMと接着JSを含めているため、利用時のRust・Node.js・npm installは不要です。HTMLファイルの直接ダブルクリックではなく、このローカルサーバーから開きます。
 
 ポートを変更する場合:
 
@@ -107,6 +137,8 @@ web/pkg/          ビルド済みWASM・生成JS・型定義
 scripts/serve.py  CSP付きHTTP/HTTPS静的サーバー
 scripts/build.py  WASMビルド・内容ハッシュによるSWバージョン・SHA256SUMS
 tests/           Chromeによるブラウザ試験
+fixtures/        リポジトリ単独で使えるwire検証ベクトル
+.github/workflows/pages.yml  GitHub Pagesへの自動ビルド・公開
 ```
 
 ## ビルド・試験
@@ -131,6 +163,9 @@ cargo clippy --all-targets --locked -- -D warnings
 cargo fmt --check
 npm ci
 npm test
+npx playwright install chromium webkit
+npm run test:pages
+BROWSER_ENGINE=webkit npm run test:pages
 ```
 
 ブラウザ試験は `127.0.0.1:18080` にサーバーを一時起動します。Playwrightの `channel: 'chrome'` を使用するため、Google Chromeをインストールしてください。
@@ -139,4 +174,6 @@ npm test
 
 ## ライセンス
 
-新規コードは [MIT](LICENSE) です。既存3プロジェクトのソースや画像資産をコピーせず、仕様とライブラリAPIから作成しています。依存ライブラリのライセンスは [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) と各crateを参照してください。
+本アプリは **[AGPL-3.0-or-later](LICENSE)** です（Copyright © 2026 OQTP Web contributors、無保証）。AGPLに従って再配布・改変できます。既存3プロジェクトのソースや画像資産をコピーせず、仕様とライブラリAPIから作成しています。依存ライブラリはそれぞれ元のライセンスが適用されます。[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) と各crateを参照してください。
+
+公開ページのフッターからAGPL本文・依存ライセンス・そのビルドのcommitに対応するソースコードへアクセスできます。ライセンス本文とソース情報はオフラインキャッシュにも含みます。

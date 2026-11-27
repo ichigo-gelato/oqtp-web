@@ -264,6 +264,8 @@ document.addEventListener('visibilitychange', () => {
 window.addEventListener('beforeunload', e => { if (running) { e.preventDefault(); e.returnValue = ''; } });
 async function boot() {
   try {
+    const source = await fetch('./source.json').then(r => { if (!r.ok) throw new Error('source metadata'); return r.json(); });
+    $('source-link').href = source.url;
     await rpc('ready'); $('runtime').textContent = 'Rust / WASM ready'; await refreshSessions();
     if ('serviceWorker' in navigator) {
       await navigator.serviceWorker.register('./sw.js');

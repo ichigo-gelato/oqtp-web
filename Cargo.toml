@@ -2,7 +2,8 @@
 name = "oqtp-web"
 version = "0.1.0"
 edition = "2024"
-license = "MIT"
+license = "AGPL-3.0-or-later"
+repository = "https://github.com/ichigo-gelato/oqtp-web"
 description = "Browser-based OQTP/1 one-way optical file transfer using a pure Rust WASM core"
 
 [lib]

@@ -1,6 +1,6 @@
 # Third-party notices
 
-The new application code is licensed under MIT. No implementation code or visual assets were copied from optical-transfer, Decimen, or RaptorQR. Their README documents and the local OQTP/1 specification informed the design.
+The application as a whole is licensed under AGPL-3.0-or-later (see LICENSE). Copyright (c) 2026 OQTP Web contributors. It is provided without warranty. No implementation code or visual assets were copied from optical-transfer, Decimen, or RaptorQR. Their README documents and the local OQTP/1 specification informed the design. Dependency license grants and attribution remain under their original terms below.
 
 Runtime dependencies are resolved in `Cargo.lock`. Principal direct dependencies:
 
