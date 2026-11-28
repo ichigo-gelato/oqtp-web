@@ -30,7 +30,11 @@ test('real rendered QR → image → Rust scanner → IDB → download → reloa
   const receiverContext = await browser.newContext({ viewport: { width: 1280, height: 1000 }, acceptDownloads: true });
   const sender = await senderContext.newPage(), receiver = await receiverContext.newPage();
   await Promise.all([sender.goto(url), receiver.goto(url)]);
-  for (const page of [sender, receiver]) await page.waitForFunction(() => document.querySelector('#runtime').textContent.includes('ready'));
+  for (const page of [sender, receiver]) {
+    page.on('pageerror',error=>console.error('page error:',error.message));
+    try{await page.waitForFunction(() => document.querySelector('#runtime').textContent.includes('ready'));}
+    catch(error){throw new Error(`${await page.locator('#status').textContent()}: ${error.message}`);}
+  }
   const key = '1234567890abcdef'.repeat(4);
   await sender.selectOption('#security-mode', 'psk'); await receiver.selectOption('#security-mode', 'psk');
   await sender.fill('#key', key); await receiver.fill('#key', key);
@@ -83,7 +87,7 @@ test('camera pipeline captures synthetic video frames and verifies the file', as
     const ctx = canvas.getContext('2d'); ctx.fillStyle = 'white'; ctx.fillRect(0, 0, 640, 640);
     window.testVideoCanvas = canvas;
     window.testStreamRequests = 0;
-    Object.defineProperty(Object.getPrototypeOf(navigator.mediaDevices), 'getUserMedia', { configurable: true, value: async () => { window.testStreamRequests++; return canvas.captureStream(30); } });
+    Object.defineProperty(Object.getPrototypeOf(navigator.mediaDevices), 'getUserMedia', { configurable: true, value: async () => { window.testStreamRequests++;const stream=canvas.captureStream(30);setTimeout(()=>ctx.fillRect(0,0,640,640),30);return stream; } });
     Object.defineProperty(Object.getPrototypeOf(navigator.mediaDevices), 'enumerateDevices', { configurable: true, value: async () => [] });
   });
   const sender = await senderContext.newPage(), receiver = await receiverContext.newPage();
@@ -95,6 +99,12 @@ test('camera pipeline captures synthetic video frames and verifies the file', as
   await sender.selectOption('#preset', '512'); await sender.selectOption('#refreshes', '6');
   await receiver.click('#tab-receive'); await receiver.click('#start-camera');
   await receiver.waitForFunction(() => window.testStreamRequests === 1);
+  await receiver.waitForFunction(()=>!document.querySelector('#stop-camera').disabled);
+  assert.equal(await receiver.evaluate(()=>{
+    Object.defineProperty(document,'hidden',{configurable:true,value:true});document.dispatchEvent(new Event('visibilitychange'));
+    return document.querySelector('#video').srcObject.getVideoTracks().every(t=>!t.enabled);
+  }),true);
+  await receiver.evaluate(()=>{Object.defineProperty(document,'hidden',{configurable:true,value:false});document.dispatchEvent(new Event('visibilitychange'));});
   await sender.click('#start-send'); await sender.waitForSelector('canvas.qr');
   for (let i = 0; i < 80; i++) {
     const frame = await sender.evaluate(() => document.querySelector('canvas.qr').toDataURL('image/png'));
@@ -132,5 +142,28 @@ test('mobile keyless default, truthful send feedback, and optional encryption', 
   await page.selectOption('#security-mode', 'psk');
   await page.click('#start-send'); await page.waitForFunction(() => document.querySelector('#status').classList.contains('error'));
   assert.match(await page.locator('#status').textContent(), /64桁/);
+  await page.selectOption('#security-mode','clear');await page.click('#start-send');await page.waitForSelector('canvas.qr');await page.click('#stop-send');
   await context.close();
+});
+
+test('control generation rejects late frames, reordered binary packets recover, and durability precedes VERIFIED',async()=>{
+  const context=await browser.newContext();const page=await context.newPage();await page.goto(url);
+  const result=await page.evaluate(async()=>{
+    const {default:init,Engine}=await import('./pkg/oqtp_web.js');await init();const {WorkerRpc}=await import('./rpc.js');
+    const control=new WorkerRpc('./worker.js');const tx=new Engine('',true);const input=Uint8Array.from({length:16384},(_,i)=>(i*79)%256);
+    try{
+      await control.call('init',{key:'',clear:true});await control.call('generation',{generation:1});tx.start_send(input,'逆順-日本語.bin','application/octet-stream',512,false);
+      const manifest=tx.next_frame(0);const stale=await control.call('frames',{generation:0,payloads:[manifest]});
+      await control.call('frames',{generation:1,payloads:[manifest]});await control.call('accept');
+      let snapshot;
+      for(let batch=0;batch<100;batch++){
+        const packets=[];for(let i=0;i<8;i++){const index=batch*8+i+1;const frame=tx.next_frame(index*34);if(index%5!==0){packets.push(frame);if(index%3===0)packets.push(frame);}}
+        packets.reverse();
+        for(let offset=0;offset<packets.length;offset+=8){const response=await control.call('frames',{generation:1,payloads:packets.slice(offset,offset+8)});snapshot=response.snapshot;}
+        if(snapshot.phase==='VERIFIED')break;
+      }
+      const restored=await control.call('result');return{stale:stale.stale,phase:snapshot.phase,pending:snapshot.storage.pending_bytes,persisted:snapshot.storage.persisted_symbols,unique:snapshot.unique,name:restored.snapshot.name,match:restored.bytes.length===input.length&&restored.bytes.every((v,i)=>v===input[i])};
+    }finally{tx.free();control.close();}
+  });
+  assert.equal(result.stale,true);assert.equal(result.phase,'VERIFIED');assert.equal(result.pending,0);assert.ok(result.persisted>=result.unique);assert.equal(result.name,'逆順-日本語.bin');assert.equal(result.match,true);await context.close();
 });

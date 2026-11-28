@@ -1,0 +1,731 @@
+{
+  "runs": [
+    {
+      "schema": 1,
+      "kind": "synthetic-browser-not-camera",
+      "scene": "data-only",
+      "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+      "cases": [
+        {
+          "t": 512,
+          "frames": 40,
+          "qr_ms": 84,
+          "draw_ms": 7,
+          "read_ms": 29,
+          "copy_ms": 2,
+          "scan_ms": 95,
+          "verify_fec_ms": 2,
+          "storage_ms": 0,
+          "transferred_bytes": 61104216,
+          "detected": 40,
+          "decoded": 40,
+          "unique": 0,
+          "metrics": {
+            "full_scans": 3,
+            "roi_scans": 37,
+            "pixels": 15276054,
+            "detected": 40,
+            "decoded": 40,
+            "tracked_attempts": 37,
+            "tracked_hits": 37,
+            "duplicate_decodes_avoided": 0,
+            "identify_ms": 26,
+            "decode_ms": 19
+          }
+        },
+        {
+          "t": 1024,
+          "frames": 40,
+          "qr_ms": 123,
+          "draw_ms": 9,
+          "read_ms": 39,
+          "copy_ms": 5,
+          "scan_ms": 135,
+          "verify_fec_ms": 1,
+          "storage_ms": 0,
+          "transferred_bytes": 90979200,
+          "detected": 40,
+          "decoded": 40,
+          "unique": 0,
+          "metrics": {
+            "full_scans": 3,
+            "roi_scans": 37,
+            "pixels": 22744800,
+            "detected": 40,
+            "decoded": 40,
+            "tracked_attempts": 37,
+            "tracked_hits": 37,
+            "duplicate_decodes_avoided": 0,
+            "identify_ms": 24,
+            "decode_ms": 36
+          }
+        },
+        {
+          "t": 2048,
+          "frames": 40,
+          "qr_ms": 272,
+          "draw_ms": 10,
+          "read_ms": 37,
+          "copy_ms": 5,
+          "scan_ms": 164,
+          "verify_fec_ms": 2,
+          "storage_ms": 0,
+          "transferred_bytes": 95987520,
+          "detected": 40,
+          "decoded": 40,
+          "unique": 0,
+          "metrics": {
+            "full_scans": 3,
+            "roi_scans": 37,
+            "pixels": 23996880,
+            "detected": 40,
+            "decoded": 40,
+            "tracked_attempts": 37,
+            "tracked_hits": 37,
+            "duplicate_decodes_avoided": 0,
+            "identify_ms": 37,
+            "decode_ms": 52
+          }
+        }
+      ],
+      "codec": [
+        {
+          "length": 0,
+          "compressed": false,
+          "pattern": "xorshift32/0x12345678",
+          "wire": 101,
+          "frames": 4,
+          "milliseconds": 4,
+          "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "length": 0,
+          "compressed": true,
+          "pattern": "repeated-A",
+          "wire": 101,
+          "frames": 4,
+          "milliseconds": 2,
+          "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "length": 16384,
+          "compressed": false,
+          "pattern": "xorshift32/0x12345678",
+          "wire": 16485,
+          "frames": 53,
+          "milliseconds": 5,
+          "sha": "b650c67611727709a711d90d86a7391d1c388020ed9beb3ad50fd2631f424054"
+        },
+        {
+          "length": 16384,
+          "compressed": true,
+          "pattern": "repeated-A",
+          "wire": 174,
+          "frames": 4,
+          "milliseconds": 1,
+          "sha": "1bd4db450abc8914c2fac721cace2704ff4c16028e6d07293154dad289835694"
+        },
+        {
+          "length": 600013,
+          "compressed": false,
+          "pattern": "xorshift32/0x12345678",
+          "wire": 600114,
+          "frames": 2310,
+          "milliseconds": 122,
+          "sha": "2b59fba9b24006d1c8f486a6c998d8feafaddd8cc5f5471d9c7082cdec21e193"
+        },
+        {
+          "length": 600013,
+          "compressed": true,
+          "pattern": "repeated-A",
+          "wire": 738,
+          "frames": 5,
+          "milliseconds": 15,
+          "sha": "74be8a662691e262e36f224acf38f0ee81f445668d75b97db12cc1f2176718da"
+        }
+      ]
+    },
+    {
+      "schema": 1,
+      "kind": "synthetic-browser-not-camera",
+      "scene": "data-only",
+      "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+      "cases": [
+        {
+          "t": 512,
+          "frames": 40,
+          "qr_ms": 81,
+          "draw_ms": 5,
+          "read_ms": 26,
+          "copy_ms": 1,
+          "scan_ms": 82,
+          "verify_fec_ms": 0,
+          "storage_ms": 0,
+          "transferred_bytes": 61104216,
+          "detected": 40,
+          "decoded": 40,
+          "unique": 0,
+          "metrics": {
+            "full_scans": 3,
+            "roi_scans": 37,
+            "pixels": 15276054,
+            "detected": 40,
+            "decoded": 40,
+            "tracked_attempts": 37,
+            "tracked_hits": 37,
+            "duplicate_decodes_avoided": 0,
+            "identify_ms": 21,
+            "decode_ms": 16
+          }
+        },
+        {
+          "t": 1024,
+          "frames": 40,
+          "qr_ms": 136,
+          "draw_ms": 6,
+          "read_ms": 34,
+          "copy_ms": 3,
+          "scan_ms": 120,
+          "verify_fec_ms": 0,
+          "storage_ms": 0,
+          "transferred_bytes": 90979200,
+          "detected": 40,
+          "decoded": 40,
+          "unique": 0,
+          "metrics": {
+            "full_scans": 3,
+            "roi_scans": 37,
+            "pixels": 22744800,
+            "detected": 40,
+            "decoded": 40,
+            "tracked_attempts": 37,
+            "tracked_hits": 37,
+            "duplicate_decodes_avoided": 0,
+            "identify_ms": 24,
+            "decode_ms": 28
+          }
+        },
+        {
+          "t": 2048,
+          "frames": 40,
+          "qr_ms": 266,
+          "draw_ms": 17,
+          "read_ms": 36,
+          "copy_ms": 4,
+          "scan_ms": 163,
+          "verify_fec_ms": 2,
+          "storage_ms": 0,
+          "transferred_bytes": 95987520,
+          "detected": 40,
+          "decoded": 40,
+          "unique": 0,
+          "metrics": {
+            "full_scans": 3,
+            "roi_scans": 37,
+            "pixels": 23996880,
+            "detected": 40,
+            "decoded": 40,
+            "tracked_attempts": 37,
+            "tracked_hits": 37,
+            "duplicate_decodes_avoided": 0,
+            "identify_ms": 36,
+            "decode_ms": 58
+          }
+        }
+      ],
+      "codec": [
+        {
+          "length": 0,
+          "compressed": false,
+          "pattern": "xorshift32/0x12345678",
+          "wire": 101,
+          "frames": 4,
+          "milliseconds": 0,
+          "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "length": 0,
+          "compressed": true,
+          "pattern": "repeated-A",
+          "wire": 101,
+          "frames": 4,
+          "milliseconds": 1,
+          "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "length": 16384,
+          "compressed": false,
+          "pattern": "xorshift32/0x12345678",
+          "wire": 16485,
+          "frames": 53,
+          "milliseconds": 2,
+          "sha": "b650c67611727709a711d90d86a7391d1c388020ed9beb3ad50fd2631f424054"
+        },
+        {
+          "length": 16384,
+          "compressed": true,
+          "pattern": "repeated-A",
+          "wire": 174,
+          "frames": 4,
+          "milliseconds": 0,
+          "sha": "1bd4db450abc8914c2fac721cace2704ff4c16028e6d07293154dad289835694"
+        },
+        {
+          "length": 600013,
+          "compressed": false,
+          "pattern": "xorshift32/0x12345678",
+          "wire": 600114,
+          "frames": 2310,
+          "milliseconds": 110,
+          "sha": "2b59fba9b24006d1c8f486a6c998d8feafaddd8cc5f5471d9c7082cdec21e193"
+        },
+        {
+          "length": 600013,
+          "compressed": true,
+          "pattern": "repeated-A",
+          "wire": 738,
+          "frames": 5,
+          "milliseconds": 12,
+          "sha": "74be8a662691e262e36f224acf38f0ee81f445668d75b97db12cc1f2176718da"
+        }
+      ]
+    },
+    {
+      "schema": 1,
+      "kind": "synthetic-browser-not-camera",
+      "scene": "data-only",
+      "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+      "cases": [
+        {
+          "t": 512,
+          "frames": 40,
+          "qr_ms": 81,
+          "draw_ms": 4,
+          "read_ms": 21,
+          "copy_ms": 1,
+          "scan_ms": 86,
+          "verify_fec_ms": 1,
+          "storage_ms": 0,
+          "transferred_bytes": 61104216,
+          "detected": 40,
+          "decoded": 40,
+          "unique": 0,
+          "metrics": {
+            "full_scans": 3,
+            "roi_scans": 37,
+            "pixels": 15276054,
+            "detected": 40,
+            "decoded": 40,
+            "tracked_attempts": 37,
+            "tracked_hits": 37,
+            "duplicate_decodes_avoided": 0,
+            "identify_ms": 20,
+            "decode_ms": 17
+          }
+        },
+        {
+          "t": 1024,
+          "frames": 40,
+          "qr_ms": 136,
+          "draw_ms": 7,
+          "read_ms": 34,
+          "copy_ms": 4,
+          "scan_ms": 120,
+          "verify_fec_ms": 0,
+          "storage_ms": 0,
+          "transferred_bytes": 90979200,
+          "detected": 40,
+          "decoded": 40,
+          "unique": 0,
+          "metrics": {
+            "full_scans": 3,
+            "roi_scans": 37,
+            "pixels": 22744800,
+            "detected": 40,
+            "decoded": 40,
+            "tracked_attempts": 37,
+            "tracked_hits": 37,
+            "duplicate_decodes_avoided": 0,
+            "identify_ms": 24,
+            "decode_ms": 29
+          }
+        },
+        {
+          "t": 2048,
+          "frames": 40,
+          "qr_ms": 267,
+          "draw_ms": 14,
+          "read_ms": 38,
+          "copy_ms": 2,
+          "scan_ms": 165,
+          "verify_fec_ms": 2,
+          "storage_ms": 0,
+          "transferred_bytes": 95987520,
+          "detected": 40,
+          "decoded": 40,
+          "unique": 0,
+          "metrics": {
+            "full_scans": 3,
+            "roi_scans": 37,
+            "pixels": 23996880,
+            "detected": 40,
+            "decoded": 40,
+            "tracked_attempts": 37,
+            "tracked_hits": 37,
+            "duplicate_decodes_avoided": 0,
+            "identify_ms": 37,
+            "decode_ms": 56
+          }
+        }
+      ],
+      "codec": [
+        {
+          "length": 0,
+          "compressed": false,
+          "pattern": "xorshift32/0x12345678",
+          "wire": 101,
+          "frames": 4,
+          "milliseconds": 0,
+          "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "length": 0,
+          "compressed": true,
+          "pattern": "repeated-A",
+          "wire": 101,
+          "frames": 4,
+          "milliseconds": 0,
+          "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "length": 16384,
+          "compressed": false,
+          "pattern": "xorshift32/0x12345678",
+          "wire": 16485,
+          "frames": 53,
+          "milliseconds": 2,
+          "sha": "b650c67611727709a711d90d86a7391d1c388020ed9beb3ad50fd2631f424054"
+        },
+        {
+          "length": 16384,
+          "compressed": true,
+          "pattern": "repeated-A",
+          "wire": 174,
+          "frames": 4,
+          "milliseconds": 0,
+          "sha": "1bd4db450abc8914c2fac721cace2704ff4c16028e6d07293154dad289835694"
+        },
+        {
+          "length": 600013,
+          "compressed": false,
+          "pattern": "xorshift32/0x12345678",
+          "wire": 600114,
+          "frames": 2310,
+          "milliseconds": 109,
+          "sha": "2b59fba9b24006d1c8f486a6c998d8feafaddd8cc5f5471d9c7082cdec21e193"
+        },
+        {
+          "length": 600013,
+          "compressed": true,
+          "pattern": "repeated-A",
+          "wire": 738,
+          "frames": 5,
+          "milliseconds": 13,
+          "sha": "74be8a662691e262e36f224acf38f0ee81f445668d75b97db12cc1f2176718da"
+        }
+      ]
+    },
+    {
+      "schema": 1,
+      "kind": "synthetic-browser-not-camera",
+      "scene": "data-only",
+      "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+      "cases": [
+        {
+          "t": 512,
+          "frames": 40,
+          "qr_ms": 81,
+          "draw_ms": 3,
+          "read_ms": 23,
+          "copy_ms": 0,
+          "scan_ms": 84,
+          "verify_fec_ms": 1,
+          "storage_ms": 0,
+          "transferred_bytes": 61104216,
+          "detected": 40,
+          "decoded": 40,
+          "unique": 0,
+          "metrics": {
+            "full_scans": 3,
+            "roi_scans": 37,
+            "pixels": 15276054,
+            "detected": 40,
+            "decoded": 40,
+            "tracked_attempts": 37,
+            "tracked_hits": 37,
+            "duplicate_decodes_avoided": 0,
+            "identify_ms": 18,
+            "decode_ms": 21
+          }
+        },
+        {
+          "t": 1024,
+          "frames": 40,
+          "qr_ms": 138,
+          "draw_ms": 7,
+          "read_ms": 35,
+          "copy_ms": 0,
+          "scan_ms": 119,
+          "verify_fec_ms": 1,
+          "storage_ms": 1,
+          "transferred_bytes": 90979200,
+          "detected": 40,
+          "decoded": 40,
+          "unique": 0,
+          "metrics": {
+            "full_scans": 3,
+            "roi_scans": 37,
+            "pixels": 22744800,
+            "detected": 40,
+            "decoded": 40,
+            "tracked_attempts": 37,
+            "tracked_hits": 37,
+            "duplicate_decodes_avoided": 0,
+            "identify_ms": 24,
+            "decode_ms": 24
+          }
+        },
+        {
+          "t": 2048,
+          "frames": 40,
+          "qr_ms": 270,
+          "draw_ms": 9,
+          "read_ms": 41,
+          "copy_ms": 2,
+          "scan_ms": 162,
+          "verify_fec_ms": 4,
+          "storage_ms": 0,
+          "transferred_bytes": 95987520,
+          "detected": 40,
+          "decoded": 40,
+          "unique": 0,
+          "metrics": {
+            "full_scans": 3,
+            "roi_scans": 37,
+            "pixels": 23996880,
+            "detected": 40,
+            "decoded": 40,
+            "tracked_attempts": 37,
+            "tracked_hits": 37,
+            "duplicate_decodes_avoided": 0,
+            "identify_ms": 37,
+            "decode_ms": 54
+          }
+        }
+      ],
+      "codec": [
+        {
+          "length": 0,
+          "compressed": false,
+          "pattern": "xorshift32/0x12345678",
+          "wire": 101,
+          "frames": 4,
+          "milliseconds": 0,
+          "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "length": 0,
+          "compressed": true,
+          "pattern": "repeated-A",
+          "wire": 101,
+          "frames": 4,
+          "milliseconds": 0,
+          "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "length": 16384,
+          "compressed": false,
+          "pattern": "xorshift32/0x12345678",
+          "wire": 16485,
+          "frames": 53,
+          "milliseconds": 2,
+          "sha": "b650c67611727709a711d90d86a7391d1c388020ed9beb3ad50fd2631f424054"
+        },
+        {
+          "length": 16384,
+          "compressed": true,
+          "pattern": "repeated-A",
+          "wire": 174,
+          "frames": 4,
+          "milliseconds": 1,
+          "sha": "1bd4db450abc8914c2fac721cace2704ff4c16028e6d07293154dad289835694"
+        },
+        {
+          "length": 600013,
+          "compressed": false,
+          "pattern": "xorshift32/0x12345678",
+          "wire": 600114,
+          "frames": 2310,
+          "milliseconds": 108,
+          "sha": "2b59fba9b24006d1c8f486a6c998d8feafaddd8cc5f5471d9c7082cdec21e193"
+        },
+        {
+          "length": 600013,
+          "compressed": true,
+          "pattern": "repeated-A",
+          "wire": 738,
+          "frames": 5,
+          "milliseconds": 12,
+          "sha": "74be8a662691e262e36f224acf38f0ee81f445668d75b97db12cc1f2176718da"
+        }
+      ]
+    },
+    {
+      "schema": 1,
+      "kind": "synthetic-browser-not-camera",
+      "scene": "data-only",
+      "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+      "cases": [
+        {
+          "t": 512,
+          "frames": 40,
+          "qr_ms": 80,
+          "draw_ms": 4,
+          "read_ms": 20,
+          "copy_ms": 3,
+          "scan_ms": 85,
+          "verify_fec_ms": 1,
+          "storage_ms": 0,
+          "transferred_bytes": 61104216,
+          "detected": 40,
+          "decoded": 40,
+          "unique": 0,
+          "metrics": {
+            "full_scans": 3,
+            "roi_scans": 37,
+            "pixels": 15276054,
+            "detected": 40,
+            "decoded": 40,
+            "tracked_attempts": 37,
+            "tracked_hits": 37,
+            "duplicate_decodes_avoided": 0,
+            "identify_ms": 19,
+            "decode_ms": 22
+          }
+        },
+        {
+          "t": 1024,
+          "frames": 40,
+          "qr_ms": 134,
+          "draw_ms": 4,
+          "read_ms": 33,
+          "copy_ms": 5,
+          "scan_ms": 123,
+          "verify_fec_ms": 1,
+          "storage_ms": 0,
+          "transferred_bytes": 90979200,
+          "detected": 40,
+          "decoded": 40,
+          "unique": 0,
+          "metrics": {
+            "full_scans": 3,
+            "roi_scans": 37,
+            "pixels": 22744800,
+            "detected": 40,
+            "decoded": 40,
+            "tracked_attempts": 37,
+            "tracked_hits": 37,
+            "duplicate_decodes_avoided": 0,
+            "identify_ms": 24,
+            "decode_ms": 27
+          }
+        },
+        {
+          "t": 2048,
+          "frames": 40,
+          "qr_ms": 270,
+          "draw_ms": 11,
+          "read_ms": 37,
+          "copy_ms": 3,
+          "scan_ms": 163,
+          "verify_fec_ms": 1,
+          "storage_ms": 0,
+          "transferred_bytes": 95987520,
+          "detected": 40,
+          "decoded": 40,
+          "unique": 0,
+          "metrics": {
+            "full_scans": 3,
+            "roi_scans": 37,
+            "pixels": 23996880,
+            "detected": 40,
+            "decoded": 40,
+            "tracked_attempts": 37,
+            "tracked_hits": 37,
+            "duplicate_decodes_avoided": 0,
+            "identify_ms": 37,
+            "decode_ms": 51
+          }
+        }
+      ],
+      "codec": [
+        {
+          "length": 0,
+          "compressed": false,
+          "pattern": "xorshift32/0x12345678",
+          "wire": 101,
+          "frames": 4,
+          "milliseconds": 1,
+          "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "length": 0,
+          "compressed": true,
+          "pattern": "repeated-A",
+          "wire": 101,
+          "frames": 4,
+          "milliseconds": 0,
+          "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "length": 16384,
+          "compressed": false,
+          "pattern": "xorshift32/0x12345678",
+          "wire": 16485,
+          "frames": 53,
+          "milliseconds": 2,
+          "sha": "b650c67611727709a711d90d86a7391d1c388020ed9beb3ad50fd2631f424054"
+        },
+        {
+          "length": 16384,
+          "compressed": true,
+          "pattern": "repeated-A",
+          "wire": 174,
+          "frames": 4,
+          "milliseconds": 1,
+          "sha": "1bd4db450abc8914c2fac721cace2704ff4c16028e6d07293154dad289835694"
+        },
+        {
+          "length": 600013,
+          "compressed": false,
+          "pattern": "xorshift32/0x12345678",
+          "wire": 600114,
+          "frames": 2310,
+          "milliseconds": 108,
+          "sha": "2b59fba9b24006d1c8f486a6c998d8feafaddd8cc5f5471d9c7082cdec21e193"
+        },
+        {
+          "length": 600013,
+          "compressed": true,
+          "pattern": "repeated-A",
+          "wire": 738,
+          "frames": 5,
+          "milliseconds": 13,
+          "sha": "74be8a662691e262e36f224acf38f0ee81f445668d75b97db12cc1f2176718da"
+        }
+      ]
+    }
+  ],
+  "browser": "webkit",
+  "recorded": "2026-11-28T07:15:01.710Z"
+}

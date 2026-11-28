@@ -7,7 +7,7 @@
   "scripts": {
     "start": "python3 scripts/serve.py",
     "build": "python3 scripts/build.py",
-    "test": "node --test tests/browser.test.mjs",
+    "test": "node --test tests/pipeline.test.mjs tests/browser.test.mjs",
     "test:pages": "node --test tests/pages.test.mjs"
   },
   "devDependencies": {

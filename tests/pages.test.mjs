@@ -63,6 +63,12 @@ test('Pages subpath: WASM, source/license links, scoped cache, and offline resta
     await page.waitForFunction(() => document.querySelector('#runtime').textContent.includes('ready'));
     await page.click('#self-test');
     await page.waitForFunction(() => document.querySelector('#status').textContent.startsWith('PASS:'));
+    const offlineReader=await page.evaluate(async()=>{
+      const{ReaderPool}=await import('./reader-pool.js');const pool=new ReaderPool(1);
+      try{const rgba=new Uint8Array(64*64*4).fill(255).buffer;const result=await pool.tryRead({rgba,width:64,height:64,now:performance.now(),full:true},[rgba]);return result.detected;}
+      finally{pool.close();}
+    });
+    assert.equal(offlineReader,0);
     assert.deepEqual(errors, []);
     console.log(`PASS ${process.env.BROWSER_ENGINE || 'chromium'}: ${url}`);
   } finally {

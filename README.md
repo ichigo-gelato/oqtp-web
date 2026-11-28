@@ -30,13 +30,16 @@ Safariで直接開いてください。SNS等のアプリ内ブラウザでは�
 
 受信は次の処理で軽量化しています。
 
-- 標準のカメラは1280px・最大30fps。見つからない間は最大10回/秒、捕捉後はQR周囲20%のROIを追跡走査します。
+- 標準のカメラは1280px・最大30fps。見つからない間は最大10回/秒、捕捉後はQR周囲25%のROIを**画素読み出し前に切り出し**ます。
 - 全体再走査は500msごと、追跡は1秒で失効。別の位置・QR数の変更にも再捕捉できます。
 - WASMのRGBA領域、グレースケール領域、QR検出器、Canvasサイズを再利用。同じQRのmodule bitmapを短時間に再検出した場合は重い復号を省略します。
+- 四隅・module数から格子を直接読む経路を追加し、追跡失敗時は探索へ戻ります。読み取りWorkerを転送制御・保存から分離し、保存待ちが毎回次の撮影を止めない構造です。
 - UIの数値更新を毎フレームから最大4回/秒へ減らし、sourceが全部揃ったブロックはFEC行列を作らず連結します。
 - 「カメラの処理量」の**省電力**は960px・最大20fps、**高密度QR用**は1920px・最大30fpsです。設定は受信データを保持したまま変更できます。
 
 送信側の標準密度・更新周期は変更していません。実機での速度と発熱は距離・端末・QR密度にも依存するため、[TESTING.md](TESTING.md) の合成比較値をiPhoneの温度・速度保証とはしていません。
+
+詳細な設計判断と前後計測は **[REFACTOR_REPORT.md](REFACTOR_REPORT.md)** を参照してください。「診断・ビルド情報」ではWorker数1/2の比較、処理時間・保存待ち・版・WASM hashの表示と診断JSON保存ができます。通常はWorker 1個です。メモリ上で受信できた個数と、IndexedDBにcommitされた個数を区別し、最終commitまで「保存中」と表示します。
 
 ### GitHub Actions / Pagesの仕組み
 
@@ -128,14 +131,14 @@ python3 scripts/serve.py --host 0.0.0.0 --port 8443 --cert /path/to/cert.pem --k
 | 保存 | Rust生成キー・検証済みframe bytesのIndexedDB保存、32件/100ms目安のバッチ、再読込復元、最大8保存セッション |
 | オフライン | 外部CDNなし、静的JS/CSS/WASMの一括キャッシュ、既存クライアント使用中はSW更新を待機 |
 
-通信形式・暗号・FEC・QR生成/復号はRustです。JavaScriptはDOM、Canvas、カメラ、Workerメッセージ、IndexedDB、保存API、SWの接続を担当します。カメラ走査は制御Worker内で1件ずつ行い、busy中のカメラフレームをキューに溜めず破棄します。
+通信形式・暗号・FEC・QR生成/復号はRustです。JavaScriptはDOM、Canvas、カメラ、Workerメッセージ、IndexedDB、保存API、SWの接続を担当します。カメラ走査は専用の読み取りWorkerで行い、制御Workerで検証・復元、非同期の有界キューで保存します。busy中の画像をキューに溜めず破棄します。未保存はin-flight込み4 MiB、制御へ渡すpayloadは1 MiBを上限とします。
 
 ### 仕様との差分・今後の実装対象
 
 - **ONEWAYのみ**。BEACON/ACK/CLOSE/CANCELの状態処理、AUTO/PREFER_BIDIR、自動速度調整、逆経路復帰は未実装です。wire codecのfixture試験で制御フレームのバイト整合性は検査しますが、制御プロトコルとしては使用しません。
 - 保存形式はプレビュー固有の「manifest＋認証済みDATAログ」です。仕様書のsessions/symbols/blocks/sender/results分割、blockコミット通知、採番予約、送信objectの永続化は未実装です。旧プレビュー保存形式との将来互換は保証しません。
 - 送信側はリロードをまたいで再開できません。送信中の内容はメモリに保持されます。
-- 走査Workerの並列化、低メモリストリーミング最終検証、50ms以内のgzipジョブ分割、Workerの自動再起動、30日経過データの自動削除は未実装です。
+- 低メモリストリーミング最終検証、50ms以内のgzipジョブ分割、Workerの自動再起動、30日経過データの自動削除は未実装です。
 - 操作を簡単にするためUIの既定をCLEARに変更しています。キー不要モードは暗号化・送信元認証を提供せず、画面を撮影できる人が読み取れます。PSK-AEADは明示選択でき、自動的にCLEARへ降格することはありません。これは元の統合仕様の「PSK既定」と異なるUI方針です。
 - 入力上限は64 MiB。**実ブラウザ/実機で64 MiB転送、512 MiBメモリ予算、速度目標を検証した結果はありません**。検証範囲は [TESTING.md](TESTING.md) を参照してください。
 - メモリ上の復元ブロック数とIndexedDBのコミット済みブロック数を分離していません。双方向ACKを実装する際は、コミット前の進捗をACKに使用しないよう変更が必要です。
@@ -147,11 +150,16 @@ python3 scripts/serve.py --host 0.0.0.0 --port 8443 --cert /path/to/cert.pem --k
 src/wire.rs       固定wire形式・CRC32C・HKDF/HMAC・manifest検査
 src/object.rs     container・gzip・AEAD・最終検証・表示名の安全化
 src/transfer.rs   source/repairスケジューラ・受信器・LRUデコーダ
-src/qr.rs         QR matrix生成・RGBA→luma・QR復号
+src/qr.rs         QR matrix生成（旧走査器は比較試験専用）
+src/scanner.rs    crop計画・四隅追跡・射影格子・探索/復号
 src/lib.rs        wasm-bindgen API
 src/tests.rs      native試験
-web/app.js        UI・Canvas・カメラ・保存ダイアログ
-web/worker.js     WASM制御と永続化のI/O接着
+web/app.js        UI・状態表示・保存ダイアログ
+web/capture.js    video callback・撮影前crop・画素読み出し
+web/reader-pool.js / decoder-worker.js  有界のQR読み取り経路
+web/worker.js     wire検証・重複排除・復元・制御世代
+web/durable-writer.js  commit管理・有界保存待ち・flush
+web/render.js     module画像と整数拡大・小さな先読み
 web/storage.js    IndexedDB adapter
 web/sw.js         オフラインキャッシュ
 web/pkg/          ビルド済みWASM・生成JS・型定義
@@ -159,6 +167,7 @@ scripts/serve.py  CSP付きHTTP/HTTPS静的サーバー
 scripts/build.py  WASMビルド・内容ハッシュによるSWバージョン・SHA256SUMS
 tests/           Chromeによるブラウザ試験
 fixtures/        リポジトリ単独で使えるwire検証ベクトル
+benchmarks/      変更前/後の合成計測raw JSON
 .github/workflows/pages.yml  GitHub Pagesへの自動ビルド・公開
 ```
 
@@ -192,6 +201,8 @@ BROWSER_ENGINE=webkit npm run test:pages
 ブラウザ試験は `127.0.0.1:18080` にサーバーを一時起動します。Playwrightの `channel: 'chrome'` を使用するため、Google Chromeをインストールしてください。
 
 画面下部の「ブラウザ内の転送テストを実行」では、65,537 bytesの暗号化転送に約33%の決定的フレーム欠落を入れてWASM内で復元検証できます。これはQR画像・カメラを通さないcodec試験で、実機転送速度の測定ではありません。
+
+前後計測の再現コマンドと条件は [benchmarks/README.md](benchmarks/README.md) にあります。iPhone実機では同条件のファイル・距離・fpsで各5回の診断JSONを記録し、新規シンボル率と検証・保存完了時間を比較してください。版は診断欄のcommitとWASM SHAで確認できます。`working tree` はローカル未commit変更を含むビルドです。
 
 ## ライセンス
 

@@ -1,0 +1,641 @@
+{
+  "runs": [
+    {
+      "schema": 1,
+      "kind": "synthetic-browser-not-camera",
+      "scene": "data-only",
+      "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+      "cases": [
+        {
+          "t": 512,
+          "frames": 40,
+          "qr_ms": 102,
+          "draw_ms": 34,
+          "read_ms": 40,
+          "copy_ms": 2,
+          "scan_ms": 212,
+          "verify_fec_ms": 1,
+          "storage_ms": 0,
+          "transferred_bytes": 147456000,
+          "detected": 40,
+          "decoded": 39,
+          "unique": 0,
+          "metrics": {
+            "full_scans": 3,
+            "roi_scans": 37,
+            "pixels": 13634068,
+            "duplicate_decodes_avoided": 0
+          }
+        },
+        {
+          "t": 1024,
+          "frames": 40,
+          "qr_ms": 156,
+          "draw_ms": 57,
+          "read_ms": 28,
+          "copy_ms": 5,
+          "scan_ms": 301,
+          "verify_fec_ms": 1,
+          "storage_ms": 0,
+          "transferred_bytes": 147456000,
+          "detected": 40,
+          "decoded": 40,
+          "unique": 0,
+          "metrics": {
+            "full_scans": 3,
+            "roi_scans": 37,
+            "pixels": 20791200,
+            "duplicate_decodes_avoided": 0
+          }
+        },
+        {
+          "t": 2048,
+          "frames": 40,
+          "qr_ms": 307,
+          "draw_ms": 116,
+          "read_ms": 39,
+          "copy_ms": 6,
+          "scan_ms": 477,
+          "verify_fec_ms": 2,
+          "storage_ms": 1,
+          "transferred_bytes": 147456000,
+          "detected": 40,
+          "decoded": 40,
+          "unique": 0,
+          "metrics": {
+            "full_scans": 3,
+            "roi_scans": 37,
+            "pixels": 22558320,
+            "duplicate_decodes_avoided": 0
+          }
+        }
+      ],
+      "codec": [
+        {
+          "length": 0,
+          "compressed": false,
+          "pattern": "xorshift32/0x12345678",
+          "wire": 101,
+          "frames": 4,
+          "milliseconds": 5,
+          "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "length": 0,
+          "compressed": true,
+          "pattern": "repeated-A",
+          "wire": 101,
+          "frames": 4,
+          "milliseconds": 0,
+          "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "length": 16384,
+          "compressed": false,
+          "pattern": "xorshift32/0x12345678",
+          "wire": 16485,
+          "frames": 53,
+          "milliseconds": 7,
+          "sha": "b650c67611727709a711d90d86a7391d1c388020ed9beb3ad50fd2631f424054"
+        },
+        {
+          "length": 16384,
+          "compressed": true,
+          "pattern": "repeated-A",
+          "wire": 174,
+          "frames": 4,
+          "milliseconds": 1,
+          "sha": "1bd4db450abc8914c2fac721cace2704ff4c16028e6d07293154dad289835694"
+        },
+        {
+          "length": 600013,
+          "compressed": false,
+          "pattern": "xorshift32/0x12345678",
+          "wire": 600114,
+          "frames": 2310,
+          "milliseconds": 159,
+          "sha": "2b59fba9b24006d1c8f486a6c998d8feafaddd8cc5f5471d9c7082cdec21e193"
+        },
+        {
+          "length": 600013,
+          "compressed": true,
+          "pattern": "repeated-A",
+          "wire": 738,
+          "frames": 5,
+          "milliseconds": 14,
+          "sha": "74be8a662691e262e36f224acf38f0ee81f445668d75b97db12cc1f2176718da"
+        }
+      ]
+    },
+    {
+      "schema": 1,
+      "kind": "synthetic-browser-not-camera",
+      "scene": "data-only",
+      "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+      "cases": [
+        {
+          "t": 512,
+          "frames": 40,
+          "qr_ms": 94,
+          "draw_ms": 38,
+          "read_ms": 22,
+          "copy_ms": 4,
+          "scan_ms": 202,
+          "verify_fec_ms": 1,
+          "storage_ms": 0,
+          "transferred_bytes": 147456000,
+          "detected": 40,
+          "decoded": 39,
+          "unique": 0,
+          "metrics": {
+            "full_scans": 3,
+            "roi_scans": 37,
+            "pixels": 13634068,
+            "duplicate_decodes_avoided": 0
+          }
+        },
+        {
+          "t": 1024,
+          "frames": 40,
+          "qr_ms": 151,
+          "draw_ms": 61,
+          "read_ms": 24,
+          "copy_ms": 5,
+          "scan_ms": 302,
+          "verify_fec_ms": 1,
+          "storage_ms": 0,
+          "transferred_bytes": 147456000,
+          "detected": 40,
+          "decoded": 40,
+          "unique": 0,
+          "metrics": {
+            "full_scans": 3,
+            "roi_scans": 37,
+            "pixels": 20791200,
+            "duplicate_decodes_avoided": 0
+          }
+        },
+        {
+          "t": 2048,
+          "frames": 40,
+          "qr_ms": 307,
+          "draw_ms": 116,
+          "read_ms": 40,
+          "copy_ms": 5,
+          "scan_ms": 475,
+          "verify_fec_ms": 1,
+          "storage_ms": 0,
+          "transferred_bytes": 147456000,
+          "detected": 40,
+          "decoded": 40,
+          "unique": 0,
+          "metrics": {
+            "full_scans": 3,
+            "roi_scans": 37,
+            "pixels": 22558320,
+            "duplicate_decodes_avoided": 0
+          }
+        }
+      ],
+      "codec": [
+        {
+          "length": 0,
+          "compressed": false,
+          "pattern": "xorshift32/0x12345678",
+          "wire": 101,
+          "frames": 4,
+          "milliseconds": 1,
+          "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "length": 0,
+          "compressed": true,
+          "pattern": "repeated-A",
+          "wire": 101,
+          "frames": 4,
+          "milliseconds": 0,
+          "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "length": 16384,
+          "compressed": false,
+          "pattern": "xorshift32/0x12345678",
+          "wire": 16485,
+          "frames": 53,
+          "milliseconds": 3,
+          "sha": "b650c67611727709a711d90d86a7391d1c388020ed9beb3ad50fd2631f424054"
+        },
+        {
+          "length": 16384,
+          "compressed": true,
+          "pattern": "repeated-A",
+          "wire": 174,
+          "frames": 4,
+          "milliseconds": 0,
+          "sha": "1bd4db450abc8914c2fac721cace2704ff4c16028e6d07293154dad289835694"
+        },
+        {
+          "length": 600013,
+          "compressed": false,
+          "pattern": "xorshift32/0x12345678",
+          "wire": 600114,
+          "frames": 2310,
+          "milliseconds": 147,
+          "sha": "2b59fba9b24006d1c8f486a6c998d8feafaddd8cc5f5471d9c7082cdec21e193"
+        },
+        {
+          "length": 600013,
+          "compressed": true,
+          "pattern": "repeated-A",
+          "wire": 738,
+          "frames": 5,
+          "milliseconds": 14,
+          "sha": "74be8a662691e262e36f224acf38f0ee81f445668d75b97db12cc1f2176718da"
+        }
+      ]
+    },
+    {
+      "schema": 1,
+      "kind": "synthetic-browser-not-camera",
+      "scene": "data-only",
+      "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+      "cases": [
+        {
+          "t": 512,
+          "frames": 40,
+          "qr_ms": 101,
+          "draw_ms": 31,
+          "read_ms": 27,
+          "copy_ms": 3,
+          "scan_ms": 198,
+          "verify_fec_ms": 0,
+          "storage_ms": 0,
+          "transferred_bytes": 147456000,
+          "detected": 40,
+          "decoded": 39,
+          "unique": 0,
+          "metrics": {
+            "full_scans": 3,
+            "roi_scans": 37,
+            "pixels": 13634068,
+            "duplicate_decodes_avoided": 0
+          }
+        },
+        {
+          "t": 1024,
+          "frames": 40,
+          "qr_ms": 156,
+          "draw_ms": 53,
+          "read_ms": 35,
+          "copy_ms": 4,
+          "scan_ms": 301,
+          "verify_fec_ms": 0,
+          "storage_ms": 0,
+          "transferred_bytes": 147456000,
+          "detected": 40,
+          "decoded": 40,
+          "unique": 0,
+          "metrics": {
+            "full_scans": 3,
+            "roi_scans": 37,
+            "pixels": 20791200,
+            "duplicate_decodes_avoided": 0
+          }
+        },
+        {
+          "t": 2048,
+          "frames": 40,
+          "qr_ms": 301,
+          "draw_ms": 116,
+          "read_ms": 41,
+          "copy_ms": 2,
+          "scan_ms": 479,
+          "verify_fec_ms": 4,
+          "storage_ms": 0,
+          "transferred_bytes": 147456000,
+          "detected": 40,
+          "decoded": 40,
+          "unique": 0,
+          "metrics": {
+            "full_scans": 3,
+            "roi_scans": 37,
+            "pixels": 22558320,
+            "duplicate_decodes_avoided": 0
+          }
+        }
+      ],
+      "codec": [
+        {
+          "length": 0,
+          "compressed": false,
+          "pattern": "xorshift32/0x12345678",
+          "wire": 101,
+          "frames": 4,
+          "milliseconds": 0,
+          "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "length": 0,
+          "compressed": true,
+          "pattern": "repeated-A",
+          "wire": 101,
+          "frames": 4,
+          "milliseconds": 0,
+          "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "length": 16384,
+          "compressed": false,
+          "pattern": "xorshift32/0x12345678",
+          "wire": 16485,
+          "frames": 53,
+          "milliseconds": 2,
+          "sha": "b650c67611727709a711d90d86a7391d1c388020ed9beb3ad50fd2631f424054"
+        },
+        {
+          "length": 16384,
+          "compressed": true,
+          "pattern": "repeated-A",
+          "wire": 174,
+          "frames": 4,
+          "milliseconds": 0,
+          "sha": "1bd4db450abc8914c2fac721cace2704ff4c16028e6d07293154dad289835694"
+        },
+        {
+          "length": 600013,
+          "compressed": false,
+          "pattern": "xorshift32/0x12345678",
+          "wire": 600114,
+          "frames": 2310,
+          "milliseconds": 145,
+          "sha": "2b59fba9b24006d1c8f486a6c998d8feafaddd8cc5f5471d9c7082cdec21e193"
+        },
+        {
+          "length": 600013,
+          "compressed": true,
+          "pattern": "repeated-A",
+          "wire": 738,
+          "frames": 5,
+          "milliseconds": 14,
+          "sha": "74be8a662691e262e36f224acf38f0ee81f445668d75b97db12cc1f2176718da"
+        }
+      ]
+    },
+    {
+      "schema": 1,
+      "kind": "synthetic-browser-not-camera",
+      "scene": "data-only",
+      "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+      "cases": [
+        {
+          "t": 512,
+          "frames": 40,
+          "qr_ms": 101,
+          "draw_ms": 31,
+          "read_ms": 29,
+          "copy_ms": 2,
+          "scan_ms": 196,
+          "verify_fec_ms": 0,
+          "storage_ms": 0,
+          "transferred_bytes": 147456000,
+          "detected": 40,
+          "decoded": 39,
+          "unique": 0,
+          "metrics": {
+            "full_scans": 3,
+            "roi_scans": 37,
+            "pixels": 13634068,
+            "duplicate_decodes_avoided": 0
+          }
+        },
+        {
+          "t": 1024,
+          "frames": 40,
+          "qr_ms": 155,
+          "draw_ms": 58,
+          "read_ms": 33,
+          "copy_ms": 4,
+          "scan_ms": 299,
+          "verify_fec_ms": 0,
+          "storage_ms": 0,
+          "transferred_bytes": 147456000,
+          "detected": 40,
+          "decoded": 40,
+          "unique": 0,
+          "metrics": {
+            "full_scans": 3,
+            "roi_scans": 37,
+            "pixels": 20791200,
+            "duplicate_decodes_avoided": 0
+          }
+        },
+        {
+          "t": 2048,
+          "frames": 40,
+          "qr_ms": 305,
+          "draw_ms": 117,
+          "read_ms": 38,
+          "copy_ms": 6,
+          "scan_ms": 477,
+          "verify_fec_ms": 3,
+          "storage_ms": 0,
+          "transferred_bytes": 147456000,
+          "detected": 40,
+          "decoded": 40,
+          "unique": 0,
+          "metrics": {
+            "full_scans": 3,
+            "roi_scans": 37,
+            "pixels": 22558320,
+            "duplicate_decodes_avoided": 0
+          }
+        }
+      ],
+      "codec": [
+        {
+          "length": 0,
+          "compressed": false,
+          "pattern": "xorshift32/0x12345678",
+          "wire": 101,
+          "frames": 4,
+          "milliseconds": 0,
+          "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "length": 0,
+          "compressed": true,
+          "pattern": "repeated-A",
+          "wire": 101,
+          "frames": 4,
+          "milliseconds": 0,
+          "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "length": 16384,
+          "compressed": false,
+          "pattern": "xorshift32/0x12345678",
+          "wire": 16485,
+          "frames": 53,
+          "milliseconds": 2,
+          "sha": "b650c67611727709a711d90d86a7391d1c388020ed9beb3ad50fd2631f424054"
+        },
+        {
+          "length": 16384,
+          "compressed": true,
+          "pattern": "repeated-A",
+          "wire": 174,
+          "frames": 4,
+          "milliseconds": 0,
+          "sha": "1bd4db450abc8914c2fac721cace2704ff4c16028e6d07293154dad289835694"
+        },
+        {
+          "length": 600013,
+          "compressed": false,
+          "pattern": "xorshift32/0x12345678",
+          "wire": 600114,
+          "frames": 2310,
+          "milliseconds": 145,
+          "sha": "2b59fba9b24006d1c8f486a6c998d8feafaddd8cc5f5471d9c7082cdec21e193"
+        },
+        {
+          "length": 600013,
+          "compressed": true,
+          "pattern": "repeated-A",
+          "wire": 738,
+          "frames": 5,
+          "milliseconds": 14,
+          "sha": "74be8a662691e262e36f224acf38f0ee81f445668d75b97db12cc1f2176718da"
+        }
+      ]
+    },
+    {
+      "schema": 1,
+      "kind": "synthetic-browser-not-camera",
+      "scene": "data-only",
+      "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+      "cases": [
+        {
+          "t": 512,
+          "frames": 40,
+          "qr_ms": 99,
+          "draw_ms": 30,
+          "read_ms": 24,
+          "copy_ms": 5,
+          "scan_ms": 202,
+          "verify_fec_ms": 1,
+          "storage_ms": 0,
+          "transferred_bytes": 147456000,
+          "detected": 40,
+          "decoded": 39,
+          "unique": 0,
+          "metrics": {
+            "full_scans": 3,
+            "roi_scans": 37,
+            "pixels": 13634068,
+            "duplicate_decodes_avoided": 0
+          }
+        },
+        {
+          "t": 1024,
+          "frames": 40,
+          "qr_ms": 160,
+          "draw_ms": 53,
+          "read_ms": 32,
+          "copy_ms": 4,
+          "scan_ms": 298,
+          "verify_fec_ms": 1,
+          "storage_ms": 1,
+          "transferred_bytes": 147456000,
+          "detected": 40,
+          "decoded": 40,
+          "unique": 0,
+          "metrics": {
+            "full_scans": 3,
+            "roi_scans": 37,
+            "pixels": 20791200,
+            "duplicate_decodes_avoided": 0
+          }
+        },
+        {
+          "t": 2048,
+          "frames": 40,
+          "qr_ms": 301,
+          "draw_ms": 116,
+          "read_ms": 42,
+          "copy_ms": 3,
+          "scan_ms": 478,
+          "verify_fec_ms": 4,
+          "storage_ms": 0,
+          "transferred_bytes": 147456000,
+          "detected": 40,
+          "decoded": 40,
+          "unique": 0,
+          "metrics": {
+            "full_scans": 3,
+            "roi_scans": 37,
+            "pixels": 22558320,
+            "duplicate_decodes_avoided": 0
+          }
+        }
+      ],
+      "codec": [
+        {
+          "length": 0,
+          "compressed": false,
+          "pattern": "xorshift32/0x12345678",
+          "wire": 101,
+          "frames": 4,
+          "milliseconds": 0,
+          "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "length": 0,
+          "compressed": true,
+          "pattern": "repeated-A",
+          "wire": 101,
+          "frames": 4,
+          "milliseconds": 0,
+          "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "length": 16384,
+          "compressed": false,
+          "pattern": "xorshift32/0x12345678",
+          "wire": 16485,
+          "frames": 53,
+          "milliseconds": 2,
+          "sha": "b650c67611727709a711d90d86a7391d1c388020ed9beb3ad50fd2631f424054"
+        },
+        {
+          "length": 16384,
+          "compressed": true,
+          "pattern": "repeated-A",
+          "wire": 174,
+          "frames": 4,
+          "milliseconds": 0,
+          "sha": "1bd4db450abc8914c2fac721cace2704ff4c16028e6d07293154dad289835694"
+        },
+        {
+          "length": 600013,
+          "compressed": false,
+          "pattern": "xorshift32/0x12345678",
+          "wire": 600114,
+          "frames": 2310,
+          "milliseconds": 144,
+          "sha": "2b59fba9b24006d1c8f486a6c998d8feafaddd8cc5f5471d9c7082cdec21e193"
+        },
+        {
+          "length": 600013,
+          "compressed": true,
+          "pattern": "repeated-A",
+          "wire": 738,
+          "frames": 5,
+          "milliseconds": 14,
+          "sha": "74be8a662691e262e36f224acf38f0ee81f445668d75b97db12cc1f2176718da"
+        }
+      ]
+    }
+  ],
+  "browser": "webkit",
+  "recorded": "2026-11-28T07:12:30.666Z"
+}

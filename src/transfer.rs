@@ -25,6 +25,7 @@ pub struct Sender {
     startup: usize,
     last_manifest: f64,
     pub shown: usize,
+    manifest_frame: Option<Vec<u8>>,
 }
 impl Sender {
     pub fn new(
@@ -55,6 +56,7 @@ impl Sender {
             startup: 3,
             last_manifest: -1000.,
             shown: 0,
+            manifest_frame: None,
             manifest: m,
             object,
         })
@@ -117,6 +119,12 @@ impl Sender {
             }
             (2, body)
         };
+        if kind == 1
+            && let Some(frame) = &self.manifest_frame
+        {
+            self.shown += 1;
+            return Ok(frame.clone());
+        }
         let frame = Frame {
             kind,
             body,
@@ -128,14 +136,25 @@ impl Sender {
         };
         self.seq = self.seq.checked_add(1).ok_or("ESI_EXHAUSTED: sequence")?;
         self.shown += 1;
-        frame.encode(self.keys.as_ref())
+        let bytes = frame.encode(self.keys.as_ref())?;
+        if kind == 1 {
+            self.manifest_frame = Some(bytes.clone());
+        }
+        Ok(bytes)
     }
 }
 
 #[derive(Serialize)]
 pub struct Write {
     pub key: String,
+    #[serde(serialize_with = "serialize_bytes")]
     pub bytes: Vec<u8>,
+}
+pub fn serialize_bytes<S: serde::Serializer>(
+    bytes: &[u8],
+    serializer: S,
+) -> std::result::Result<S::Ok, S::Error> {
+    serializer.serialize_bytes(bytes)
 }
 #[derive(Serialize)]
 pub struct Snapshot {
@@ -163,6 +182,10 @@ pub struct Snapshot {
     pub sender_compressed: bool,
     pub sender_source_shown: usize,
     pub sender_source_total: usize,
+    pub block_symbols: Vec<usize>,
+    pub ignored_frames: usize,
+    pub fec_ms: f64,
+    pub object_ms: f64,
 }
 pub struct Receiver {
     manifest: Option<Manifest>,
@@ -179,6 +202,9 @@ pub struct Receiver {
     unique: usize,
     duplicates: usize,
     frozen: Option<String>,
+    ignored_frames: usize,
+    fec_ms: f64,
+    object_ms: f64,
 }
 impl Receiver {
     pub fn new() -> Self {
@@ -197,6 +223,9 @@ impl Receiver {
             unique: 0,
             duplicates: 0,
             frozen: None,
+            ignored_frames: 0,
+            fec_ms: 0.0,
+            object_ms: 0.0,
         }
     }
     pub fn accept(&mut self) -> Result<()> {
@@ -218,6 +247,9 @@ impl Receiver {
                 return fail("BAD_FRAME: MID/profile");
             }
             if self.manifest.is_some() {
+                if self.sid != f.sid {
+                    self.ignored_frames += 1;
+                }
                 if self.sid == f.sid && self.mid != f.mid {
                     self.frozen = Some("SESSION_CONFLICT".into());
                     return fail("SESSION_CONFLICT");
@@ -231,6 +263,7 @@ impl Receiver {
             return Ok(());
         }
         let Some(m) = self.manifest.as_ref() else {
+            self.ignored_frames += 1;
             return Ok(());
         };
         if f.sid != self.sid
@@ -239,6 +272,7 @@ impl Receiver {
             || f.kind != 2
             || self.result.is_some()
         {
+            self.ignored_frames += 1;
             return Ok(());
         }
         if f.secure != m.secure || f.body.len() != 8 + m.t || f.body[4] != 0 {
@@ -274,6 +308,7 @@ impl Receiver {
         if n < k || (!(n - k).is_multiple_of(8) && n < 2 * k + 64) {
             return Ok(());
         }
+        let fec_started = crate::clock::now();
         let mut result = None;
         if (0..k as u32).all(|e| symbols.contains_key(&e)) {
             // All systematic symbols are present: avoid building a FEC matrix.
@@ -320,7 +355,9 @@ impl Receiver {
                 self.lru.retain(|&v| v != i);
             }
         }
+        self.fec_ms += crate::clock::now() - fec_started;
         if self.blocks.len() == m.blocks {
+            let object_started = crate::clock::now();
             let mut object = Vec::with_capacity(m.w);
             for i in 0..m.blocks {
                 object.extend(&self.blocks[&i]);
@@ -332,6 +369,7 @@ impl Receiver {
                     return Err(e);
                 }
             }
+            self.object_ms += crate::clock::now() - object_started;
         }
         Ok(())
     }
@@ -398,6 +436,20 @@ impl Receiver {
                     .sum()
             }),
             sender_source_total: s.map_or(0, |s| s.manifest.w.div_ceil(s.manifest.t)),
+            block_symbols: m.map_or_else(Vec::new, |m| {
+                (0..m.blocks)
+                    .map(|i| {
+                        if self.blocks.contains_key(&i) {
+                            m.block_len(i).div_ceil(m.t)
+                        } else {
+                            self.symbols.get(&i).map_or(0, |v| v.len())
+                        }
+                    })
+                    .collect()
+            }),
+            ignored_frames: self.ignored_frames,
+            fec_ms: self.fec_ms,
+            object_ms: self.object_ms,
         }
     }
 }

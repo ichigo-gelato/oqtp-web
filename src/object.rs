@@ -75,12 +75,16 @@ pub fn prepare(
         return fail("UNSUPPORTED: symbol size");
     }
     let c = container(file, name, mime)?;
-    let mut zip = GzBuilder::new()
-        .mtime(0)
-        .operating_system(255)
-        .write(Vec::new(), Compression::new(6));
-    zip.write_all(&c).map_err(|_| "INTERNAL: gzip")?;
-    let zipped = zip.finish().map_err(|_| "INTERNAL: gzip")?;
+    let zipped = if compress {
+        let mut zip = GzBuilder::new()
+            .mtime(0)
+            .operating_system(255)
+            .write(Vec::new(), Compression::new(6));
+        zip.write_all(&c).map_err(|_| "INTERNAL: gzip")?;
+        zip.finish().map_err(|_| "INTERNAL: gzip")?
+    } else {
+        Vec::new()
+    };
     let compressed = compress && zipped.len() + 64 <= c.len() && zipped.len() * 100 <= c.len() * 98;
     let plain = if compressed { &zipped } else { &c };
     let object = if let Some(psk) = psk {

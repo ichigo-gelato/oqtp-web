@@ -1,5 +1,9 @@
+mod clock;
 pub mod object;
 mod qr;
+mod scanner;
+#[cfg(test)]
+mod scanner_tests;
 #[cfg(test)]
 mod tests;
 mod transfer;
@@ -23,8 +27,9 @@ pub struct Engine {
     clear: bool,
     sender: Option<Sender>,
     receiver: Receiver,
-    scanner: qr::Scanner,
+    scanner: scanner::Scanner,
     camera_buffer: Vec<u8>,
+    manifest_matrix: Option<qr::Matrix>,
 }
 #[wasm_bindgen]
 impl Engine {
@@ -45,8 +50,9 @@ impl Engine {
             clear,
             sender: None,
             receiver: Receiver::new(),
-            scanner: qr::Scanner::default(),
+            scanner: scanner::Scanner::default(),
             camera_buffer: Vec::new(),
+            manifest_matrix: None,
         })
     }
     pub fn generate_key() -> std::result::Result<String, JsValue> {
@@ -60,6 +66,7 @@ impl Engine {
         t: usize,
         compress: bool,
     ) -> std::result::Result<JsValue, JsValue> {
+        self.manifest_matrix = None;
         self.sender = Some(
             Sender::new(
                 file,
@@ -79,7 +86,16 @@ impl Engine {
             .as_mut()
             .ok_or_else(|| js_err("送信未開始".into()))?;
         let frame = s.next(now).map_err(js_err)?;
-        js(&qr::encode(&frame, s.manifest.t).map_err(js_err)?)
+        if frame[5] == 1
+            && let Some(matrix) = &self.manifest_matrix
+        {
+            return js(matrix);
+        }
+        let matrix = qr::encode(&frame, s.manifest.t).map_err(js_err)?;
+        if frame[5] == 1 {
+            self.manifest_matrix = Some(matrix.clone());
+        }
+        js(&matrix)
     }
     pub fn next_frame(&mut self, now: f64) -> std::result::Result<Vec<u8>, JsValue> {
         self.sender
@@ -89,6 +105,10 @@ impl Engine {
             .map_err(js_err)
     }
     pub fn inspect(&mut self, bytes: &[u8]) -> std::result::Result<JsValue, JsValue> {
+        self.ingest(bytes)?;
+        self.snapshot()
+    }
+    pub fn ingest(&mut self, bytes: &[u8]) -> std::result::Result<bool, JsValue> {
         let f = Frame::decode(bytes, self.psk.as_deref().map(|v| v.as_slice())).map_err(js_err)?;
         if f.secure == self.clear {
             return Err(js_err(
@@ -98,7 +118,7 @@ impl Engine {
         self.receiver
             .inspect(f, bytes, self.psk.as_deref().map(|v| v.as_slice()))
             .map_err(js_err)?;
-        self.snapshot()
+        Ok(self.receiver.result.is_some())
     }
     pub fn accept(&mut self) -> std::result::Result<JsValue, JsValue> {
         self.receiver.accept().map_err(js_err)?;
@@ -121,7 +141,7 @@ impl Engine {
     ) -> std::result::Result<JsValue, JsValue> {
         js(&self
             .scanner
-            .scan(rgba, width, height, 0.0)
+            .scan(rgba, width, height, 0, 0, width, height, 0.0, true)
             .map_err(js_err)?
             .payloads)
     }
@@ -134,7 +154,7 @@ impl Engine {
     ) -> std::result::Result<JsValue, JsValue> {
         js(&self
             .scanner
-            .scan(rgba, width, height, now)
+            .scan(rgba, width, height, 0, 0, width, height, now, true)
             .map_err(js_err)?)
     }
     pub fn reserve_camera_buffer(
@@ -160,7 +180,44 @@ impl Engine {
     ) -> std::result::Result<JsValue, JsValue> {
         js(&self
             .scanner
-            .scan(&self.camera_buffer, width, height, now)
+            .scan(
+                &self.camera_buffer,
+                width,
+                height,
+                0,
+                0,
+                width,
+                height,
+                now,
+                true,
+            )
+            .map_err(js_err)?)
+    }
+    #[allow(clippy::too_many_arguments)]
+    pub fn scan_region_buffer(
+        &mut self,
+        width: usize,
+        height: usize,
+        x: usize,
+        y: usize,
+        full_width: usize,
+        full_height: usize,
+        now: f64,
+        full: bool,
+    ) -> std::result::Result<JsValue, JsValue> {
+        js(&self
+            .scanner
+            .scan(
+                &self.camera_buffer,
+                width,
+                height,
+                x,
+                y,
+                full_width,
+                full_height,
+                now,
+                full,
+            )
             .map_err(js_err)?)
     }
     pub fn result_bytes(&self) -> std::result::Result<Vec<u8>, JsValue> {

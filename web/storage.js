@@ -14,7 +14,7 @@ export async function commit(writes) {
   await new Promise((resolve, reject) => {
     const tx = database.transaction('frames', 'readwrite', { durability: 'strict' });
     const store = tx.objectStore('frames');
-    for (const { key, bytes } of writes) store.put(new Uint8Array(bytes), key);
+    for (const { key, bytes } of writes) store.put(bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes), key);
     tx.oncomplete = resolve;
     tx.onerror = () => reject(tx.error || new Error('STORAGE_FAILED'));
     tx.onabort = () => reject(tx.error || new Error('STORAGE_FAILED'));

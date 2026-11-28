@@ -1,0 +1,151 @@
+{
+  "runs": [
+    {
+      "schema": 1,
+      "kind": "synthetic-browser-not-camera",
+      "scene": "size-transition",
+      "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+      "cases": [
+        {
+          "t": 512,
+          "frames": 40,
+          "qr_ms": 75,
+          "draw_ms": 7,
+          "read_ms": 24,
+          "copy_ms": 1,
+          "scan_ms": 111,
+          "verify_fec_ms": 1,
+          "storage_ms": 22,
+          "transferred_bytes": 60944088,
+          "detected": 37,
+          "decoded": 35,
+          "unique": 32,
+          "metrics": {
+            "full_scans": 4,
+            "roi_scans": 36,
+            "pixels": 15236022,
+            "detected": 37,
+            "decoded": 35,
+            "tracked_attempts": 36,
+            "tracked_hits": 31,
+            "duplicate_decodes_avoided": 2,
+            "identify_ms": 42,
+            "decode_ms": 19
+          }
+        },
+        {
+          "t": 1024,
+          "frames": 40,
+          "qr_ms": 118,
+          "draw_ms": 5,
+          "read_ms": 36,
+          "copy_ms": 1,
+          "scan_ms": 133,
+          "verify_fec_ms": 1,
+          "storage_ms": 28,
+          "transferred_bytes": 85974480,
+          "detected": 37,
+          "decoded": 35,
+          "unique": 32,
+          "metrics": {
+            "full_scans": 4,
+            "roi_scans": 36,
+            "pixels": 21493620,
+            "detected": 37,
+            "decoded": 35,
+            "tracked_attempts": 36,
+            "tracked_hits": 31,
+            "duplicate_decodes_avoided": 2,
+            "identify_ms": 43,
+            "decode_ms": 21
+          }
+        },
+        {
+          "t": 2048,
+          "frames": 40,
+          "qr_ms": 234,
+          "draw_ms": 12,
+          "read_ms": 35,
+          "copy_ms": 3,
+          "scan_ms": 174,
+          "verify_fec_ms": 2,
+          "storage_ms": 26,
+          "transferred_bytes": 90170640,
+          "detected": 37,
+          "decoded": 35,
+          "unique": 32,
+          "metrics": {
+            "full_scans": 4,
+            "roi_scans": 36,
+            "pixels": 22542660,
+            "detected": 37,
+            "decoded": 35,
+            "tracked_attempts": 36,
+            "tracked_hits": 31,
+            "duplicate_decodes_avoided": 2,
+            "identify_ms": 56,
+            "decode_ms": 47
+          }
+        }
+      ],
+      "codec": [
+        {
+          "length": 0,
+          "compressed": false,
+          "pattern": "xorshift32/0x12345678",
+          "wire": 101,
+          "frames": 4,
+          "milliseconds": 0,
+          "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "length": 0,
+          "compressed": true,
+          "pattern": "repeated-A",
+          "wire": 101,
+          "frames": 4,
+          "milliseconds": 1,
+          "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "length": 16384,
+          "compressed": false,
+          "pattern": "xorshift32/0x12345678",
+          "wire": 16485,
+          "frames": 53,
+          "milliseconds": 5,
+          "sha": "b650c67611727709a711d90d86a7391d1c388020ed9beb3ad50fd2631f424054"
+        },
+        {
+          "length": 16384,
+          "compressed": true,
+          "pattern": "repeated-A",
+          "wire": 174,
+          "frames": 4,
+          "milliseconds": 1,
+          "sha": "1bd4db450abc8914c2fac721cace2704ff4c16028e6d07293154dad289835694"
+        },
+        {
+          "length": 600013,
+          "compressed": false,
+          "pattern": "xorshift32/0x12345678",
+          "wire": 600114,
+          "frames": 2310,
+          "milliseconds": 123,
+          "sha": "2b59fba9b24006d1c8f486a6c998d8feafaddd8cc5f5471d9c7082cdec21e193"
+        },
+        {
+          "length": 600013,
+          "compressed": true,
+          "pattern": "repeated-A",
+          "wire": 738,
+          "frames": 5,
+          "milliseconds": 15,
+          "sha": "74be8a662691e262e36f224acf38f0ee81f445668d75b97db12cc1f2176718da"
+        }
+      ]
+    }
+  ],
+  "browser": "webkit",
+  "recorded": "2026-11-28T07:15:06.891Z"
+}

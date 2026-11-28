@@ -1,0 +1,641 @@
+{
+  "runs": [
+    {
+      "schema": 1,
+      "kind": "synthetic-browser-not-camera",
+      "scene": "data-only",
+      "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "cases": [
+        {
+          "t": 512,
+          "frames": 40,
+          "qr_ms": 107.90000015497208,
+          "draw_ms": 25.499999821186066,
+          "read_ms": 103.30000007152557,
+          "copy_ms": 9.300000011920929,
+          "scan_ms": 221.30000013113022,
+          "verify_fec_ms": 1.6999998688697815,
+          "storage_ms": 0.09999996423721313,
+          "transferred_bytes": 147456000,
+          "detected": 40,
+          "decoded": 39,
+          "unique": 0,
+          "metrics": {
+            "full_scans": 3,
+            "roi_scans": 37,
+            "pixels": 13634068,
+            "duplicate_decodes_avoided": 0
+          }
+        },
+        {
+          "t": 1024,
+          "frames": 40,
+          "qr_ms": 167.30000001192093,
+          "draw_ms": 28.499999940395355,
+          "read_ms": 128.49999982118607,
+          "copy_ms": 7,
+          "scan_ms": 318.700000166893,
+          "verify_fec_ms": 0.9000000357627869,
+          "storage_ms": 0.19999998807907104,
+          "transferred_bytes": 147456000,
+          "detected": 40,
+          "decoded": 40,
+          "unique": 0,
+          "metrics": {
+            "full_scans": 3,
+            "roi_scans": 37,
+            "pixels": 20791200,
+            "duplicate_decodes_avoided": 0
+          }
+        },
+        {
+          "t": 2048,
+          "frames": 40,
+          "qr_ms": 324.29999977350235,
+          "draw_ms": 57.10000014305115,
+          "read_ms": 195.4999998807907,
+          "copy_ms": 6.899999976158142,
+          "scan_ms": 507.9000001549721,
+          "verify_fec_ms": 2.6000001430511475,
+          "storage_ms": 0.3999999761581421,
+          "transferred_bytes": 147456000,
+          "detected": 40,
+          "decoded": 40,
+          "unique": 0,
+          "metrics": {
+            "full_scans": 3,
+            "roi_scans": 37,
+            "pixels": 22558320,
+            "duplicate_decodes_avoided": 0
+          }
+        }
+      ],
+      "codec": [
+        {
+          "length": 0,
+          "compressed": false,
+          "pattern": "xorshift32/0x12345678",
+          "wire": 101,
+          "frames": 4,
+          "milliseconds": 4.300000011920929,
+          "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "length": 0,
+          "compressed": true,
+          "pattern": "repeated-A",
+          "wire": 101,
+          "frames": 4,
+          "milliseconds": 0.19999998807907104,
+          "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "length": 16384,
+          "compressed": false,
+          "pattern": "xorshift32/0x12345678",
+          "wire": 16485,
+          "frames": 53,
+          "milliseconds": 9.100000023841858,
+          "sha": "b650c67611727709a711d90d86a7391d1c388020ed9beb3ad50fd2631f424054"
+        },
+        {
+          "length": 16384,
+          "compressed": true,
+          "pattern": "repeated-A",
+          "wire": 174,
+          "frames": 4,
+          "milliseconds": 1.4000000357627869,
+          "sha": "1bd4db450abc8914c2fac721cace2704ff4c16028e6d07293154dad289835694"
+        },
+        {
+          "length": 600013,
+          "compressed": false,
+          "pattern": "xorshift32/0x12345678",
+          "wire": 600114,
+          "frames": 2310,
+          "milliseconds": 164.30000001192093,
+          "sha": "2b59fba9b24006d1c8f486a6c998d8feafaddd8cc5f5471d9c7082cdec21e193"
+        },
+        {
+          "length": 600013,
+          "compressed": true,
+          "pattern": "repeated-A",
+          "wire": 738,
+          "frames": 5,
+          "milliseconds": 11.799999952316284,
+          "sha": "74be8a662691e262e36f224acf38f0ee81f445668d75b97db12cc1f2176718da"
+        }
+      ]
+    },
+    {
+      "schema": 1,
+      "kind": "synthetic-browser-not-camera",
+      "scene": "data-only",
+      "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "cases": [
+        {
+          "t": 512,
+          "frames": 40,
+          "qr_ms": 100.1000000834465,
+          "draw_ms": 17.999999940395355,
+          "read_ms": 102.10000002384186,
+          "copy_ms": 8.900000035762787,
+          "scan_ms": 212.59999990463257,
+          "verify_fec_ms": 0.7999999523162842,
+          "storage_ms": 0.10000002384185791,
+          "transferred_bytes": 147456000,
+          "detected": 40,
+          "decoded": 39,
+          "unique": 0,
+          "metrics": {
+            "full_scans": 3,
+            "roi_scans": 37,
+            "pixels": 13634068,
+            "duplicate_decodes_avoided": 0
+          }
+        },
+        {
+          "t": 1024,
+          "frames": 40,
+          "qr_ms": 164.49999982118607,
+          "draw_ms": 29.20000034570694,
+          "read_ms": 128.599999666214,
+          "copy_ms": 6.599999964237213,
+          "scan_ms": 316.8000000715256,
+          "verify_fec_ms": 2.1000000834465027,
+          "storage_ms": 0.30000007152557373,
+          "transferred_bytes": 147456000,
+          "detected": 40,
+          "decoded": 40,
+          "unique": 0,
+          "metrics": {
+            "full_scans": 3,
+            "roi_scans": 37,
+            "pixels": 20791200,
+            "duplicate_decodes_avoided": 0
+          }
+        },
+        {
+          "t": 2048,
+          "frames": 40,
+          "qr_ms": 320.30000001192093,
+          "draw_ms": 53.299999952316284,
+          "read_ms": 196.60000014305115,
+          "copy_ms": 5.899999976158142,
+          "scan_ms": 508.0999998450279,
+          "verify_fec_ms": 2.400000035762787,
+          "storage_ms": 0,
+          "transferred_bytes": 147456000,
+          "detected": 40,
+          "decoded": 40,
+          "unique": 0,
+          "metrics": {
+            "full_scans": 3,
+            "roi_scans": 37,
+            "pixels": 22558320,
+            "duplicate_decodes_avoided": 0
+          }
+        }
+      ],
+      "codec": [
+        {
+          "length": 0,
+          "compressed": false,
+          "pattern": "xorshift32/0x12345678",
+          "wire": 101,
+          "frames": 4,
+          "milliseconds": 0.5,
+          "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "length": 0,
+          "compressed": true,
+          "pattern": "repeated-A",
+          "wire": 101,
+          "frames": 4,
+          "milliseconds": 0.09999996423721313,
+          "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "length": 16384,
+          "compressed": false,
+          "pattern": "xorshift32/0x12345678",
+          "wire": 16485,
+          "frames": 53,
+          "milliseconds": 2.899999976158142,
+          "sha": "b650c67611727709a711d90d86a7391d1c388020ed9beb3ad50fd2631f424054"
+        },
+        {
+          "length": 16384,
+          "compressed": true,
+          "pattern": "repeated-A",
+          "wire": 174,
+          "frames": 4,
+          "milliseconds": 0.5,
+          "sha": "1bd4db450abc8914c2fac721cace2704ff4c16028e6d07293154dad289835694"
+        },
+        {
+          "length": 600013,
+          "compressed": false,
+          "pattern": "xorshift32/0x12345678",
+          "wire": 600114,
+          "frames": 2310,
+          "milliseconds": 150.80000001192093,
+          "sha": "2b59fba9b24006d1c8f486a6c998d8feafaddd8cc5f5471d9c7082cdec21e193"
+        },
+        {
+          "length": 600013,
+          "compressed": true,
+          "pattern": "repeated-A",
+          "wire": 738,
+          "frames": 5,
+          "milliseconds": 11.699999988079071,
+          "sha": "74be8a662691e262e36f224acf38f0ee81f445668d75b97db12cc1f2176718da"
+        }
+      ]
+    },
+    {
+      "schema": 1,
+      "kind": "synthetic-browser-not-camera",
+      "scene": "data-only",
+      "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "cases": [
+        {
+          "t": 512,
+          "frames": 40,
+          "qr_ms": 100.80000001192093,
+          "draw_ms": 17.899999856948853,
+          "read_ms": 99.40000027418137,
+          "copy_ms": 6.899999976158142,
+          "scan_ms": 211.19999998807907,
+          "verify_fec_ms": 0.9999998807907104,
+          "storage_ms": 0.20000004768371582,
+          "transferred_bytes": 147456000,
+          "detected": 40,
+          "decoded": 39,
+          "unique": 0,
+          "metrics": {
+            "full_scans": 3,
+            "roi_scans": 37,
+            "pixels": 13634068,
+            "duplicate_decodes_avoided": 0
+          }
+        },
+        {
+          "t": 1024,
+          "frames": 40,
+          "qr_ms": 164.799999833107,
+          "draw_ms": 29.500000059604645,
+          "read_ms": 137.40000009536743,
+          "copy_ms": 7.900000095367432,
+          "scan_ms": 316.0999998450279,
+          "verify_fec_ms": 1.4000000953674316,
+          "storage_ms": 0,
+          "transferred_bytes": 147456000,
+          "detected": 40,
+          "decoded": 40,
+          "unique": 0,
+          "metrics": {
+            "full_scans": 3,
+            "roi_scans": 37,
+            "pixels": 20791200,
+            "duplicate_decodes_avoided": 0
+          }
+        },
+        {
+          "t": 2048,
+          "frames": 40,
+          "qr_ms": 320.2000000476837,
+          "draw_ms": 52.80000001192093,
+          "read_ms": 195.40000015497208,
+          "copy_ms": 6.399999797344208,
+          "scan_ms": 503.799999833107,
+          "verify_fec_ms": 2.7000001668930054,
+          "storage_ms": 0.10000002384185791,
+          "transferred_bytes": 147456000,
+          "detected": 40,
+          "decoded": 40,
+          "unique": 0,
+          "metrics": {
+            "full_scans": 3,
+            "roi_scans": 37,
+            "pixels": 22558320,
+            "duplicate_decodes_avoided": 0
+          }
+        }
+      ],
+      "codec": [
+        {
+          "length": 0,
+          "compressed": false,
+          "pattern": "xorshift32/0x12345678",
+          "wire": 101,
+          "frames": 4,
+          "milliseconds": 0.30000001192092896,
+          "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "length": 0,
+          "compressed": true,
+          "pattern": "repeated-A",
+          "wire": 101,
+          "frames": 4,
+          "milliseconds": 0.10000002384185791,
+          "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "length": 16384,
+          "compressed": false,
+          "pattern": "xorshift32/0x12345678",
+          "wire": 16485,
+          "frames": 53,
+          "milliseconds": 2.800000011920929,
+          "sha": "b650c67611727709a711d90d86a7391d1c388020ed9beb3ad50fd2631f424054"
+        },
+        {
+          "length": 16384,
+          "compressed": true,
+          "pattern": "repeated-A",
+          "wire": 174,
+          "frames": 4,
+          "milliseconds": 0.5,
+          "sha": "1bd4db450abc8914c2fac721cace2704ff4c16028e6d07293154dad289835694"
+        },
+        {
+          "length": 600013,
+          "compressed": false,
+          "pattern": "xorshift32/0x12345678",
+          "wire": 600114,
+          "frames": 2310,
+          "milliseconds": 150,
+          "sha": "2b59fba9b24006d1c8f486a6c998d8feafaddd8cc5f5471d9c7082cdec21e193"
+        },
+        {
+          "length": 600013,
+          "compressed": true,
+          "pattern": "repeated-A",
+          "wire": 738,
+          "frames": 5,
+          "milliseconds": 11.800000011920929,
+          "sha": "74be8a662691e262e36f224acf38f0ee81f445668d75b97db12cc1f2176718da"
+        }
+      ]
+    },
+    {
+      "schema": 1,
+      "kind": "synthetic-browser-not-camera",
+      "scene": "data-only",
+      "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "cases": [
+        {
+          "t": 512,
+          "frames": 40,
+          "qr_ms": 104.49999988079071,
+          "draw_ms": 18,
+          "read_ms": 99.69999992847443,
+          "copy_ms": 7.099999904632568,
+          "scan_ms": 212.40000027418137,
+          "verify_fec_ms": 0.5,
+          "storage_ms": 0,
+          "transferred_bytes": 147456000,
+          "detected": 40,
+          "decoded": 40,
+          "unique": 0,
+          "metrics": {
+            "full_scans": 3,
+            "roi_scans": 37,
+            "pixels": 13634068,
+            "duplicate_decodes_avoided": 0
+          }
+        },
+        {
+          "t": 1024,
+          "frames": 40,
+          "qr_ms": 164.80000019073486,
+          "draw_ms": 28.49999976158142,
+          "read_ms": 127.99999982118607,
+          "copy_ms": 8.700000166893005,
+          "scan_ms": 316.5999999642372,
+          "verify_fec_ms": 1.3000000715255737,
+          "storage_ms": 0.10000002384185791,
+          "transferred_bytes": 147456000,
+          "detected": 40,
+          "decoded": 40,
+          "unique": 0,
+          "metrics": {
+            "full_scans": 3,
+            "roi_scans": 37,
+            "pixels": 20791200,
+            "duplicate_decodes_avoided": 0
+          }
+        },
+        {
+          "t": 2048,
+          "frames": 40,
+          "qr_ms": 320.89999985694885,
+          "draw_ms": 57.40000003576279,
+          "read_ms": 200.50000029802322,
+          "copy_ms": 7.499999463558197,
+          "scan_ms": 505.90000027418137,
+          "verify_fec_ms": 2.300000011920929,
+          "storage_ms": 0.20000004768371582,
+          "transferred_bytes": 147456000,
+          "detected": 40,
+          "decoded": 40,
+          "unique": 0,
+          "metrics": {
+            "full_scans": 3,
+            "roi_scans": 37,
+            "pixels": 22558320,
+            "duplicate_decodes_avoided": 0
+          }
+        }
+      ],
+      "codec": [
+        {
+          "length": 0,
+          "compressed": false,
+          "pattern": "xorshift32/0x12345678",
+          "wire": 101,
+          "frames": 4,
+          "milliseconds": 0.6000000238418579,
+          "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "length": 0,
+          "compressed": true,
+          "pattern": "repeated-A",
+          "wire": 101,
+          "frames": 4,
+          "milliseconds": 0.19999998807907104,
+          "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "length": 16384,
+          "compressed": false,
+          "pattern": "xorshift32/0x12345678",
+          "wire": 16485,
+          "frames": 53,
+          "milliseconds": 2.699999988079071,
+          "sha": "b650c67611727709a711d90d86a7391d1c388020ed9beb3ad50fd2631f424054"
+        },
+        {
+          "length": 16384,
+          "compressed": true,
+          "pattern": "repeated-A",
+          "wire": 174,
+          "frames": 4,
+          "milliseconds": 0.40000003576278687,
+          "sha": "1bd4db450abc8914c2fac721cace2704ff4c16028e6d07293154dad289835694"
+        },
+        {
+          "length": 600013,
+          "compressed": false,
+          "pattern": "xorshift32/0x12345678",
+          "wire": 600114,
+          "frames": 2310,
+          "milliseconds": 149.30000001192093,
+          "sha": "2b59fba9b24006d1c8f486a6c998d8feafaddd8cc5f5471d9c7082cdec21e193"
+        },
+        {
+          "length": 600013,
+          "compressed": true,
+          "pattern": "repeated-A",
+          "wire": 738,
+          "frames": 5,
+          "milliseconds": 11.600000023841858,
+          "sha": "74be8a662691e262e36f224acf38f0ee81f445668d75b97db12cc1f2176718da"
+        }
+      ]
+    },
+    {
+      "schema": 1,
+      "kind": "synthetic-browser-not-camera",
+      "scene": "data-only",
+      "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "cases": [
+        {
+          "t": 512,
+          "frames": 40,
+          "qr_ms": 100.90000003576279,
+          "draw_ms": 18.19999998807907,
+          "read_ms": 101.19999998807907,
+          "copy_ms": 7.099999725818634,
+          "scan_ms": 212.700000166893,
+          "verify_fec_ms": 0.6000000834465027,
+          "storage_ms": 0,
+          "transferred_bytes": 147456000,
+          "detected": 40,
+          "decoded": 39,
+          "unique": 0,
+          "metrics": {
+            "full_scans": 3,
+            "roi_scans": 37,
+            "pixels": 13634068,
+            "duplicate_decodes_avoided": 0
+          }
+        },
+        {
+          "t": 1024,
+          "frames": 40,
+          "qr_ms": 163.30000019073486,
+          "draw_ms": 29.099999964237213,
+          "read_ms": 124.69999980926514,
+          "copy_ms": 6.500000238418579,
+          "scan_ms": 317.39999985694885,
+          "verify_fec_ms": 1.1999999284744263,
+          "storage_ms": 0,
+          "transferred_bytes": 147456000,
+          "detected": 40,
+          "decoded": 40,
+          "unique": 0,
+          "metrics": {
+            "full_scans": 3,
+            "roi_scans": 37,
+            "pixels": 20791200,
+            "duplicate_decodes_avoided": 0
+          }
+        },
+        {
+          "t": 2048,
+          "frames": 40,
+          "qr_ms": 323.90000009536743,
+          "draw_ms": 53.69999998807907,
+          "read_ms": 196.40000015497208,
+          "copy_ms": 6.699999690055847,
+          "scan_ms": 505.20000022649765,
+          "verify_fec_ms": 2.4999999403953552,
+          "storage_ms": 0.19999992847442627,
+          "transferred_bytes": 147456000,
+          "detected": 40,
+          "decoded": 40,
+          "unique": 0,
+          "metrics": {
+            "full_scans": 3,
+            "roi_scans": 37,
+            "pixels": 22558320,
+            "duplicate_decodes_avoided": 0
+          }
+        }
+      ],
+      "codec": [
+        {
+          "length": 0,
+          "compressed": false,
+          "pattern": "xorshift32/0x12345678",
+          "wire": 101,
+          "frames": 4,
+          "milliseconds": 0.30000001192092896,
+          "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "length": 0,
+          "compressed": true,
+          "pattern": "repeated-A",
+          "wire": 101,
+          "frames": 4,
+          "milliseconds": 0.19999998807907104,
+          "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "length": 16384,
+          "compressed": false,
+          "pattern": "xorshift32/0x12345678",
+          "wire": 16485,
+          "frames": 53,
+          "milliseconds": 2.899999976158142,
+          "sha": "b650c67611727709a711d90d86a7391d1c388020ed9beb3ad50fd2631f424054"
+        },
+        {
+          "length": 16384,
+          "compressed": true,
+          "pattern": "repeated-A",
+          "wire": 174,
+          "frames": 4,
+          "milliseconds": 0.3999999761581421,
+          "sha": "1bd4db450abc8914c2fac721cace2704ff4c16028e6d07293154dad289835694"
+        },
+        {
+          "length": 600013,
+          "compressed": false,
+          "pattern": "xorshift32/0x12345678",
+          "wire": 600114,
+          "frames": 2310,
+          "milliseconds": 149.60000002384186,
+          "sha": "2b59fba9b24006d1c8f486a6c998d8feafaddd8cc5f5471d9c7082cdec21e193"
+        },
+        {
+          "length": 600013,
+          "compressed": true,
+          "pattern": "repeated-A",
+          "wire": 738,
+          "frames": 5,
+          "milliseconds": 11.899999976158142,
+          "sha": "74be8a662691e262e36f224acf38f0ee81f445668d75b97db12cc1f2176718da"
+        }
+      ]
+    }
+  ],
+  "browser": "chromium",
+  "recorded": "2026-11-28T07:12:18.433Z"
+}

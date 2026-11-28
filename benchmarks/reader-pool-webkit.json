@@ -1,0 +1,96 @@
+{
+  "kind": "synthetic-full-image-pool-not-camera",
+  "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+  "runs": [
+    {
+      "repeat": 0,
+      "count": 1,
+      "frames": 24,
+      "decoded": 24,
+      "milliseconds": 287,
+      "worker_ms": 264,
+      "wasm_bytes": 7929856
+    },
+    {
+      "repeat": 0,
+      "count": 2,
+      "frames": 24,
+      "decoded": 24,
+      "milliseconds": 152,
+      "worker_ms": 284,
+      "wasm_bytes": 15859712
+    },
+    {
+      "repeat": 1,
+      "count": 1,
+      "frames": 24,
+      "decoded": 24,
+      "milliseconds": 282,
+      "worker_ms": 269,
+      "wasm_bytes": 7929856
+    },
+    {
+      "repeat": 1,
+      "count": 2,
+      "frames": 24,
+      "decoded": 24,
+      "milliseconds": 148,
+      "worker_ms": 281,
+      "wasm_bytes": 15859712
+    },
+    {
+      "repeat": 2,
+      "count": 1,
+      "frames": 24,
+      "decoded": 24,
+      "milliseconds": 278,
+      "worker_ms": 264,
+      "wasm_bytes": 7929856
+    },
+    {
+      "repeat": 2,
+      "count": 2,
+      "frames": 24,
+      "decoded": 24,
+      "milliseconds": 145,
+      "worker_ms": 278,
+      "wasm_bytes": 15859712
+    },
+    {
+      "repeat": 3,
+      "count": 1,
+      "frames": 24,
+      "decoded": 24,
+      "milliseconds": 279,
+      "worker_ms": 263,
+      "wasm_bytes": 7929856
+    },
+    {
+      "repeat": 3,
+      "count": 2,
+      "frames": 24,
+      "decoded": 24,
+      "milliseconds": 171,
+      "worker_ms": 325,
+      "wasm_bytes": 15859712
+    },
+    {
+      "repeat": 4,
+      "count": 1,
+      "frames": 24,
+      "decoded": 24,
+      "milliseconds": 283,
+      "worker_ms": 262,
+      "wasm_bytes": 7929856
+    },
+    {
+      "repeat": 4,
+      "count": 2,
+      "frames": 24,
+      "decoded": 24,
+      "milliseconds": 146,
+      "worker_ms": 284,
+      "wasm_bytes": 15859712
+    }
+  ]
+}

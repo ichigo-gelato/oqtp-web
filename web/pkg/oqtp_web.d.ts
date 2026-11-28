@@ -6,6 +6,7 @@ export class Engine {
     [Symbol.dispose](): void;
     accept(): any;
     static generate_key(): string;
+    ingest(bytes: Uint8Array | number[]): boolean;
     inspect(bytes: Uint8Array | number[]): any;
     constructor(key: string, clear: boolean);
     next_frame(now: number): Uint8Array;
@@ -16,6 +17,7 @@ export class Engine {
     scan(rgba: Uint8Array | number[], width: number, height: number): any;
     scan_camera_buffer(width: number, height: number, now: number): any;
     scan_frame(rgba: Uint8Array | number[], width: number, height: number, now: number): any;
+    scan_region_buffer(width: number, height: number, x: number, y: number, full_width: number, full_height: number, now: number, full: boolean): any;
     snapshot(): any;
     start_send(file: Uint8Array | number[], name: string, mime: string, t: number, compress: boolean): any;
     take_writes(): any;
@@ -28,6 +30,7 @@ export interface InitOutput {
     readonly __wbg_engine_free: (a: number, b: number) => void;
     readonly engine_accept: (a: number) => [number, number, number];
     readonly engine_generate_key: () => [number, number, number, number];
+    readonly engine_ingest: (a: number, b: number, c: number) => [number, number, number];
     readonly engine_inspect: (a: number, b: number, c: number) => [number, number, number];
     readonly engine_new: (a: number, b: number, c: number) => [number, number, number];
     readonly engine_next_frame: (a: number, b: number) => [number, number, number, number];
@@ -38,6 +41,7 @@ export interface InitOutput {
     readonly engine_scan: (a: number, b: number, c: number, d: number, e: number) => [number, number, number];
     readonly engine_scan_camera_buffer: (a: number, b: number, c: number, d: number) => [number, number, number];
     readonly engine_scan_frame: (a: number, b: number, c: number, d: number, e: number, f: number) => [number, number, number];
+    readonly engine_scan_region_buffer: (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number, i: number) => [number, number, number];
     readonly engine_snapshot: (a: number) => [number, number, number];
     readonly engine_start_send: (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number, i: number) => [number, number, number];
     readonly engine_take_writes: (a: number) => [number, number, number];

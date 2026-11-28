@@ -44,6 +44,19 @@ export class Engine {
     }
     /**
      * @param {Uint8Array | number[]} bytes
+     * @returns {boolean}
+     */
+    ingest(bytes) {
+        const ptr0 = passArray8ToWasm0(bytes, wasm.__wbindgen_malloc);
+        const len0 = WASM_VECTOR_LEN;
+        const ret = wasm.engine_ingest(this.__wbg_ptr, ptr0, len0);
+        if (ret[2]) {
+            throw takeFromExternrefTable0(ret[1]);
+        }
+        return ret[0] !== 0;
+    }
+    /**
+     * @param {Uint8Array | number[]} bytes
      * @returns {any}
      */
     inspect(bytes) {
@@ -172,6 +185,24 @@ export class Engine {
         return takeFromExternrefTable0(ret[0]);
     }
     /**
+     * @param {number} width
+     * @param {number} height
+     * @param {number} x
+     * @param {number} y
+     * @param {number} full_width
+     * @param {number} full_height
+     * @param {number} now
+     * @param {boolean} full
+     * @returns {any}
+     */
+    scan_region_buffer(width, height, x, y, full_width, full_height, now, full) {
+        const ret = wasm.engine_scan_region_buffer(this.__wbg_ptr, width, height, x, y, full_width, full_height, now, full);
+        if (ret[2]) {
+            throw takeFromExternrefTable0(ret[1]);
+        }
+        return takeFromExternrefTable0(ret[0]);
+    }
+    /**
      * @returns {any}
      */
     snapshot() {
@@ -266,6 +297,10 @@ function __wbg_get_imports() {
             const ret = arg0.crypto;
             return ret;
         },
+        __wbg_from_eac91875c8a5ffa4: function(arg0) {
+            const ret = Array.from(arg0);
+            return ret;
+        },
         __wbg_getRandomValues_d2908e0b99612b91: function() { return handleError(function (arg0, arg1) {
             arg0.getRandomValues(arg1);
         }, arguments); },
@@ -275,6 +310,10 @@ function __wbg_get_imports() {
         },
         __wbg_msCrypto_d5f06fad6bf1409b: function(arg0) {
             const ret = arg0.msCrypto;
+            return ret;
+        },
+        __wbg_new_13de428334042d26: function(arg0) {
+            const ret = new Uint8Array(arg0);
             return ret;
         },
         __wbg_new_37eb45aaf5eeb820: function() {
@@ -291,6 +330,10 @@ function __wbg_get_imports() {
         },
         __wbg_node_86166ff8ce1f2002: function(arg0) {
             const ret = arg0.node;
+            return ret;
+        },
+        __wbg_now_96ac2a866abfd717: function() {
+            const ret = performance.now();
             return ret;
         },
         __wbg_process_91f425a63f58e399: function(arg0) {

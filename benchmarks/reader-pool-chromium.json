@@ -1,0 +1,96 @@
+{
+  "kind": "synthetic-full-image-pool-not-camera",
+  "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+  "runs": [
+    {
+      "repeat": 0,
+      "count": 1,
+      "frames": 24,
+      "decoded": 24,
+      "milliseconds": 303.69999998807907,
+      "worker_ms": 279,
+      "wasm_bytes": 7929856
+    },
+    {
+      "repeat": 0,
+      "count": 2,
+      "frames": 24,
+      "decoded": 24,
+      "milliseconds": 142.5,
+      "worker_ms": 268.80000001192093,
+      "wasm_bytes": 15859712
+    },
+    {
+      "repeat": 1,
+      "count": 1,
+      "frames": 24,
+      "decoded": 24,
+      "milliseconds": 282.30000001192093,
+      "worker_ms": 267.49999994039536,
+      "wasm_bytes": 7929856
+    },
+    {
+      "repeat": 1,
+      "count": 2,
+      "frames": 24,
+      "decoded": 24,
+      "milliseconds": 141.80000001192093,
+      "worker_ms": 267.6999998688698,
+      "wasm_bytes": 15859712
+    },
+    {
+      "repeat": 2,
+      "count": 1,
+      "frames": 24,
+      "decoded": 24,
+      "milliseconds": 280.89999997615814,
+      "worker_ms": 266.1999999284744,
+      "wasm_bytes": 7929856
+    },
+    {
+      "repeat": 2,
+      "count": 2,
+      "frames": 24,
+      "decoded": 24,
+      "milliseconds": 140,
+      "worker_ms": 265.4000000357628,
+      "wasm_bytes": 15859712
+    },
+    {
+      "repeat": 3,
+      "count": 1,
+      "frames": 24,
+      "decoded": 24,
+      "milliseconds": 279.5,
+      "worker_ms": 266.1000000834465,
+      "wasm_bytes": 7929856
+    },
+    {
+      "repeat": 3,
+      "count": 2,
+      "frames": 24,
+      "decoded": 24,
+      "milliseconds": 140.5999999642372,
+      "worker_ms": 266.3999997973442,
+      "wasm_bytes": 15859712
+    },
+    {
+      "repeat": 4,
+      "count": 1,
+      "frames": 24,
+      "decoded": 24,
+      "milliseconds": 278.10000002384186,
+      "worker_ms": 263.8999999165535,
+      "wasm_bytes": 7929856
+    },
+    {
+      "repeat": 4,
+      "count": 2,
+      "frames": 24,
+      "decoded": 24,
+      "milliseconds": 139.30000001192093,
+      "worker_ms": 264.8999999165535,
+      "wasm_bytes": 15859712
+    }
+  ]
+}
